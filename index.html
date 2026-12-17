@@ -1319,7 +1319,7 @@
     $("ask-chips").appendChild(b);
   });
   function ask(query) {
-    var box = $("answer");
+    var box = $("answer"); box.classList.add("show");
     if (locked) { box.innerHTML = '<p class="answer-none">ذاكرتك مقفلة. افتحها أولاً.</p>'; return; }
     var res = Core.search(query, memories, Core.LIBRARY, 5);
     if (!res.found) {
