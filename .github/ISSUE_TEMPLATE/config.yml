@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ثغرة أمنية — Security vulnerability
+    url: ../../security/advisories/new
+    about: لا تنشر الثغرة علناً؛ أبلغ عبر قناة الأمان الخاصة
