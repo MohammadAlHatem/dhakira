@@ -1,0 +1,26 @@
+name: طلب ميزة — Feature request
+description: اقترح تحسيناً يحترم قواعد ذاكرة الصارمة
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: المشكلة التي تحلها — Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: الاقتراح — Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: قواعد ذاكرة — Dhakira rules
+      options:
+        - label: يعمل دون إنترنت ودون اعتماديات ودون تتبع
+          required: true
+        - label: لا يخترع جواباً بلا مصدر مرقّم
+          required: true
