@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Dhakira in your work, please cite it as below."
+title: "Dhakira — Arabic-first offline encrypted second mind with numbered sources"
+version: 2.1.0
+date-released: 2026-12-17
+license: MIT
+authors:
+  - family-names: Alhatem
+    given-names: Mohammad
+    alias: "Eng. Mohammad Alhatem"

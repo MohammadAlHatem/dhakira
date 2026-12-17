@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+<meta name="description" content="ذاكرة — عقل ثانٍ عربي موثّق ومشفّر، نواته تعمل دون إنترنت، يملكه صاحبه وحده ويجيب بمصادر مرقّمة." />
+<link rel="icon" href="data:," />
+<title>ذاكرة 2 — عقلك الثاني الموثّق المشفّر</title>
+<!-- Core makes no external requests. Optional Arabic image/audio engines are downloaded only after an explicit user action; the image/audio itself is processed on-device. See docs/PRIVACY.md. -->
+<style>
+  :root{
+    --navy-950:#050d1d; --navy-900:#071224; --navy-800:#0b1b36; --navy-700:#10264a;
+    --panel:rgba(16,38,74,.55); --panel-solid:#0c1e3d;
+    --gold:#d4af37; --gold-2:#eccd72; --gold-soft:rgba(212,175,55,.14);
+    --ink:#f3ecd9; --ink-2:#d8d2bf; --muted:#9aa7c2; --faint:#6f7d9c;
+    --line:rgba(212,175,55,.22); --line-soft:rgba(154,167,194,.18);
+    --ok:#7fd6a4; --danger:#ff9a8a; --danger-bg:rgba(255,120,100,.12);
+    --radius:20px; --radius-s:14px;
+    --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+    --font-display:"Traditional Arabic","Amiri","Noto Naskh Arabic",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--font); color:var(--ink); line-height:1.85; font-size:16.5px;
+    background:
+      radial-gradient(1100px 520px at 85% -120px, rgba(212,175,55,.13), transparent 60%),
+      radial-gradient(900px 600px at 0% 320px, rgba(38,84,160,.20), transparent 62%),
+      linear-gradient(180deg,var(--navy-950),var(--navy-900) 340px,var(--navy-950));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--gold);color:var(--navy-950)}
+  a{color:var(--gold-2)}
+  button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(5,13,29,.82);border-bottom:1px solid var(--line-soft)}
+  .topbar-in{display:flex;align-items:center;gap:18px;padding-block:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:42px;height:42px;flex:none}
+  .brand-name{font-family:var(--font-display);font-size:1.65rem;font-weight:700;line-height:1.2;color:var(--gold-2)}
+  .brand-sub{font-size:.78rem;color:var(--muted);line-height:1.4}
+  nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.mainnav a{color:var(--ink-2);text-decoration:none;padding:9px 13px;border-radius:999px;font-size:.95rem;min-height:40px;display:inline-flex;align-items:center}
+  nav.mainnav a:hover{background:var(--gold-soft);color:var(--gold-2)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:52px 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+  .hero-kicker{color:var(--gold-2);font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:10px}
+  .hero-kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1{font-family:var(--font-display);font-size:clamp(3.2rem,8vw,5.6rem);line-height:1.25;margin:6px 0 4px;font-weight:700}
+  h1 .gold{color:var(--gold-2)}
+  .hero-lead{font-size:clamp(1.12rem,2.4vw,1.35rem);color:var(--ink-2);max-width:34em;margin:10px 0 0}
+  .hero-lead strong{color:var(--ink)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 22px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--navy-950);border-color:transparent}
+  .btn-gold:hover{background:linear-gradient(180deg,#f4dc96,var(--gold-2))}
+  .btn-danger{color:var(--danger);border-color:rgba(255,154,138,.4)}
+  .btn-danger:hover{background:var(--danger-bg);border-color:var(--danger)}
+  .btn-sm{min-height:40px;padding:6px 16px;font-size:.92rem}
+  .btn svg{width:19px;height:19px;flex:none}
+
+  .stats-panel{
+    border:1px solid var(--line);border-radius:26px;padding:26px;
+    background:linear-gradient(160deg,rgba(212,175,55,.09),rgba(11,27,54,.75) 45%);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .stats-panel h2{margin:0 0 4px;font-size:1.05rem;color:var(--gold-2);font-weight:600}
+  .stats-panel p{margin:0;color:var(--muted);font-size:.9rem}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .stat{background:rgba(5,13,29,.5);border:1px solid var(--line-soft);border-radius:var(--radius-s);padding:14px 16px}
+  .stat .num{font-size:1.9rem;font-weight:700;color:var(--gold-2);line-height:1.35;font-variant-numeric:tabular-nums}
+  .stat .lbl{color:var(--muted);font-size:.86rem;line-height:1.6}
+  .stats-note{margin-top:16px;font-size:.88rem;color:var(--ink-2);border-top:1px dashed var(--line-soft);padding-top:14px}
+
+  /* ---------- sections ---------- */
+  section{padding-block:34px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .sec-head h2{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.6rem);margin:0;line-height:1.4}
+  .sec-head h2 .gold{color:var(--gold-2)}
+  .sec-head p{color:var(--muted);margin:0;max-width:44em}
+  .card{
+    border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);
+    padding:26px;box-shadow:0 14px 40px rgba(0,0,0,.32);
+  }
+  .card-gold{border-color:var(--line);background:linear-gradient(165deg,rgba(212,175,55,.08),var(--panel) 55%)}
+
+  /* ---------- ask ---------- */
+  .ask-row{display:flex;gap:12px;flex-wrap:wrap}
+  .ask-row input[type="text"]{
+    flex:1 1 320px;min-height:56px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(5,13,29,.65);padding:10px 24px;font-size:1.08rem;color:var(--ink);
+  }
+  .ask-row input::placeholder{color:var(--faint)}
+  .ask-row .btn{min-height:56px;padding-inline:30px;font-size:1.05rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chip{
+    border:1px solid var(--line-soft);background:rgba(5,13,29,.45);color:var(--ink-2);
+    border-radius:999px;padding:7px 15px;font-size:.9rem;min-height:38px;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold-2)}
+  .answer{margin-top:22px;display:none}
+  .answer.show{display:block}
+  .answer-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.08rem}
+  .answer-head .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+  .answer-head.absent .dot{background:var(--gold)}
+  .answer-intro{color:var(--ink-2);margin:6px 0 0}
+  .excerpt{
+    margin-top:14px;border:1px solid var(--line-soft);border-radius:var(--radius-s);
+    background:rgba(5,13,29,.5);padding:16px 20px;
+  }
+  .excerpt p{margin:0;font-size:1.04rem}
+  .excerpt mark{background:rgba(212,175,55,.32);color:var(--ink);border-radius:3px;padding-inline:2px}
+  .cite{
+    display:inline-grid;place-items:center;min-width:26px;height:26px;padding-inline:6px;border-radius:8px;
+    background:var(--gold);color:var(--navy-950);font-weight:700;font-size:.85rem;vertical-align:middle;margin-inline-start:8px;
+  }
+  .sources{margin-top:18px;border-top:1px dashed var(--line-soft);padding-top:14px}
+  .sources h3{margin:0 0 8px;font-size:.95rem;color:var(--gold-2)}
+  .sources ol{margin:0;padding-inline-start:0;list-style:none;counter-reset:src}
+  .sources li{display:flex;gap:12px;align-items:baseline;padding-block:5px;color:var(--ink-2);font-size:.95rem;flex-wrap:wrap}
+  .sources .n{
+    flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding-inline:6px;border-radius:8px;
+    border:1px solid var(--gold);color:var(--gold-2);font-weight:700;font-size:.85rem;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;
+    border:1px solid var(--line);color:var(--gold-2);background:var(--gold-soft);line-height:1.7;
+  }
+  .badge.lib{border-color:rgba(127,214,164,.45);color:var(--ok);background:rgba(127,214,164,.08)}
+  .badge.sample{border-color:var(--line-soft);color:var(--muted);background:transparent}
+  .meta{color:var(--muted);font-size:.88rem}
+  .meta .sep{color:var(--faint);margin-inline:6px}
+
+  /* ---------- forms ---------- */
+  form .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-weight:600;font-size:.95rem;color:var(--ink-2)}
+  label .hint{color:var(--faint);font-weight:400;font-size:.85rem}
+  input[type="text"],input[type="url"],input[type="date"],select,textarea{
+    min-height:50px;border-radius:var(--radius-s);border:1px solid var(--line-soft);
+    background:rgba(5,13,29,.6);padding:10px 16px;color:var(--ink);width:100%;
+  }
+  textarea{min-height:130px;resize:vertical;line-height:1.85}
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+  .ltr{direction:ltr;text-align:left}
+  .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+  .form-msg{color:var(--danger);font-size:.94rem;min-height:1.6em}
+  .form-msg.ok{color:var(--ok)}
+
+  /* ---------- memory list ---------- */
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .toolbar input[type="text"]{flex:1 1 240px;border-radius:999px;padding-inline:22px}
+  .toolbar select{width:auto;border-radius:999px;padding-inline:18px}
+  .tagbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tagbar .chip[aria-pressed="true"]{background:var(--gold);color:var(--navy-950);border-color:transparent;font-weight:700}
+  .mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .mem{
+    border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);
+    padding:20px;display:flex;flex-direction:column;gap:8px;
+  }
+  .mem.pinned{border-color:var(--line)}
+  .mem h3{margin:0;font-size:1.13rem;line-height:1.6}
+  .mem .body{color:var(--ink-2);font-size:.97rem;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .mem .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .mem .tag{font-size:.8rem;color:var(--gold-2);background:var(--gold-soft);border-radius:999px;padding:1px 11px;line-height:1.8}
+  .mem .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-soft)}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px;border-radius:999px;
+    border:1px solid var(--line-soft);background:transparent;color:var(--ink-2);font-size:.9rem;
+  }
+  .icon-btn:hover{border-color:var(--gold);color:var(--gold-2)}
+  .icon-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+  .icon-btn svg{width:16px;height:16px}
+  .empty{
+    text-align:center;padding:48px 24px;border:1px dashed var(--line);border-radius:var(--radius);
+    color:var(--muted);background:rgba(5,13,29,.35);
+  }
+  .empty .big{font-family:var(--font-display);font-size:1.9rem;color:var(--gold-2);display:block;margin-bottom:6px}
+
+  /* ---------- principles / data ---------- */
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .principle{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);padding:22px}
+  .principle .ic{width:46px;height:46px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--gold-2);background:var(--gold-soft);margin-bottom:12px}
+  .principle .ic svg{width:23px;height:23px}
+  .principle h3{margin:0 0 6px;font-size:1.1rem}
+  .principle p{margin:0;color:var(--muted);font-size:.95rem}
+  .data-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .honesty{margin-top:18px;color:var(--ink-2);font-size:.96rem;border-top:1px dashed var(--line-soft);padding-top:16px}
+  .honesty b{color:var(--gold-2)}
+
+  footer{border-top:1px solid var(--line-soft);margin-top:30px;padding-block:36px 46px;text-align:center}
+  footer .f-brand{font-family:var(--font-display);font-size:2.1rem;color:var(--gold-2);line-height:1.4}
+  footer p{color:var(--muted);margin:4px auto;max-width:42em}
+  footer .maker{color:var(--ink-2)}
+  footer .maker b{color:var(--gold-2)}
+
+  /* ---------- modal & toast ---------- */
+  .modal-back{position:fixed;inset:0;background:rgba(3,8,18,.78);backdrop-filter:blur(4px);z-index:60;display:none;place-items:center;padding:20px}
+  .modal-back.show{display:grid}
+  .modal{max-width:460px;width:100%;border:1px solid var(--line);border-radius:24px;background:var(--panel-solid);padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .modal h3{margin:0 0 8px;font-size:1.25rem}
+  .modal p{color:var(--ink-2);margin:0 0 20px}
+  .modal .row{display:flex;gap:12px;flex-wrap:wrap}
+  .toast{
+    position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    left:50%;transform:translateX(-50%) translateY(20px);z-index:70;width:max-content;
+    background:var(--panel-solid);border:1px solid var(--gold);color:var(--ink);
+    border-radius:999px;padding:12px 26px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;
+    box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:92vw;text-align:center;line-height:1.7;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    form .grid{grid-template-columns:1fr}
+    .card{padding:20px}
+    nav.mainnav{margin-inline-start:0}
+    .ask-row .btn{flex:1;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ---------- v2 additions ---------- */
+  .version-badge{display:inline-block;border:1px solid var(--line);color:var(--gold-2);border-radius:999px;padding:2px 12px;font-size:.8rem;margin-inline-start:8px;vertical-align:middle}
+  .backup-banner{background:rgba(212,175,55,.14);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+  .backup-banner b{color:var(--gold-2)}
+  .today-empty{color:var(--muted)}
+  .today-label{display:inline-block;background:var(--gold-soft);color:var(--gold-2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-bottom:6px}
+  .lock-status{font-size:1.05rem}
+  .lock-status b{color:var(--gold-2)}
+  .recovery-box{border:1px dashed var(--gold);border-radius:14px;padding:16px;margin:14px 0;background:rgba(212,175,55,.07)}
+  .recovery-key{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;letter-spacing:2px;text-align:center;padding:14px;color:var(--gold-2);word-break:break-all}
+  .lock-overlay{position:fixed;inset:0;z-index:90;background:rgba(3,8,20,.96);display:none;align-items:center;justify-content:center;padding:20px}
+  .lock-overlay.show{display:flex}
+  .lock-card{max-width:460px;width:100%;background:var(--panel-solid);border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lock-card h2{font-family:var(--font-display);color:var(--gold-2);font-size:2.2rem;margin:0 0 4px}
+  .lock-card input{width:100%;margin:8px 0;padding:13px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.04)}
+  .lock-card .btn{width:100%;justify-content:center;margin-top:8px}
+  .lock-err{color:var(--danger);min-height:1.6em}
+  .mem-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;height:100%}
+  .mem-card.pinned{border-color:var(--line)}
+  .mem-card h3{margin:0;font-size:1.13rem;line-height:1.6}
+  .mem-card p{color:var(--ink-2);font-size:.97rem;margin:0}
+  .mem-meta{display:flex;gap:10px;color:var(--muted);font-size:.85rem}
+  .mem-type{color:var(--gold-2)}
+  .mem-source{color:var(--muted)!important;font-size:.88rem!important}
+  .mem-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-soft)}
+  .mem-actions button{background:none;border:1px solid var(--line-soft);border-radius:999px;padding:5px 14px;color:var(--ink-2)}
+  .mem-actions button:hover{border-color:var(--gold);color:var(--gold-2)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:.8rem;color:var(--gold-2);background:var(--gold-soft);border-radius:999px;padding:1px 11px;line-height:1.8}
+  .answer-lead{color:var(--ink-2)}
+  .answer-none{color:var(--ink-2)}
+  .source{border-inline-start:3px solid var(--gold);padding:6px 14px;margin:14px 0;background:rgba(212,175,55,.05);border-radius:0 12px 12px 0}
+  .source-num{color:var(--gold-2);font-weight:700}
+  .source-origin{color:var(--muted);font-size:.85rem}
+  .source blockquote{margin:8px 0;color:var(--ink)}
+  .source-meta{color:var(--muted);font-size:.88rem;margin:0}
+  .chip.active{background:var(--gold);color:var(--navy-950)}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .media-box{border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(5,13,29,.45);padding:20px}
+  .media-box h3{margin:0 0 6px;color:var(--gold-2)}
+  .media-box p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+  .review-panel{margin-top:18px;border:1px solid var(--gold);border-radius:var(--radius);background:rgba(212,175,55,.06);padding:22px}
+  .review-panel h3{margin:0 0 4px;color:var(--gold-2)}
+  .review-preview{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;margin:14px 0}
+  .review-preview img,.mem-thumb{width:100%;max-height:280px;object-fit:contain;border-radius:14px;border:1px solid var(--line-soft);background:#fff}
+  .mem-thumb{max-height:190px;object-fit:cover}
+  .answer-thumb{max-width:220px;width:100%;border-radius:12px;border:1px solid var(--line-soft);margin-top:10px}
+  .review-check{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px}
+  .review-check input{width:22px;height:22px;flex:none;margin-top:4px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  progress{width:100%;height:14px;accent-color:var(--gold)}
+  audio{width:100%}
+  @media (max-width:900px){.media-grid,.review-preview{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="ذاكرة — العودة إلى الأعلى">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" stroke="#d4af37" stroke-width="1.6"/>
+        <circle cx="24" cy="24" r="14.5" stroke="#d4af37" stroke-width="1" opacity=".55"/>
+        <circle cx="24" cy="24" r="4" fill="#eccd72"/>
+        <circle cx="24" cy="9.5" r="2.6" fill="#d4af37"/>
+        <circle cx="36.5" cy="31" r="2.6" fill="#d4af37"/>
+        <circle cx="11.5" cy="31" r="2.6" fill="#d4af37"/>
+        <path d="M24 13v7M34.4 29.6l-6.4-3.2M13.6 29.6l6.4-3.2" stroke="#eccd72" stroke-width="1.3"/>
+      </svg>
+      <span>
+        <span class="brand-name">ذاكرة</span>
+        <span class="brand-sub" style="display:block">عقلك الثاني، ملكك وحدك، يجيبك بمصدر</span>
+      </span>
+    </a>
+    <nav class="mainnav" aria-label="أقسام ذاكرة">
+      <a href="#today">اليوم في ذاكرتك</a>
+      <a href="#ask">اسأل ذاكرتك</a>
+      <a href="#capture">التقاط سريع</a>
+      <a href="#media">صور وصوت</a>
+      <a href="#security">القفل</a>
+      <a href="#add">أضف ذكرى</a>
+      <a href="#memories">ذكرياتي</a>
+      <a href="#library">المكتبة</a>
+      <a href="#data">بياناتي</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">عقل ثانٍ عربي موثّق ومشفّر — يعمل دون إنترنت<span class="version-badge">الإصدار 2.1</span></div>
+        <h1>ذاكرة<span class="gold">.</span></h1>
+        <p class="hero-lead">
+          احفظ ما تقرأه وتقرّره وتتعلّمه، ثم اسأل بعد شهر أو سنة:
+          <strong>فيجيبك من ذاكرتك أنت أولاً، بمقاطع حقيقية ومصادر مرقّمة وتواريخها،</strong>
+          وإن لم يجد قال بصدق: لا أجد — ولا يخترع أبداً. والآن بقفل مشفّر بكلمة مرورك، والتقاط بلا تعب، وصور وصوت بالعربية تراجعهما قبل الحفظ، وذاكرة تعيد إليك ما نسيته في وقته.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#ask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            اسأل ذاكرتك الآن
+          </a>
+          <a class="btn" href="#add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            احفظ أول ذكرى
+          </a>
+        </div>
+      </div>
+
+      <aside class="stats-panel" aria-label="إحصاءات ذاكرتك">
+        <h2>ذاكرتك في أرقام</h2>
+        <p>تُحسب من بياناتك المحفوظة على هذا الجهاز فقط.</p>
+        <div class="stats-grid">
+          <div class="stat"><div class="num" id="st-total">0</div><div class="lbl">ذكرى محفوظة</div></div>
+          <div class="stat"><div class="num" id="st-month">0</div><div class="lbl">أُضيفت هذا الشهر</div></div>
+          <div class="stat"><div class="num" id="st-tags">0</div><div class="lbl">وسماً يربط أفكارك</div></div>
+          <div class="stat"><div class="num" id="st-lib">0</div><div class="lbl">مادة في المكتبة المدمجة</div></div>
+        </div>
+        <p class="stats-note" id="st-note">ذاكرتك فارغة بعد. كل ذكرى تحفظها اليوم هي جواب موثّق غداً.</p>
+      </aside>
+    </div>
+  </div>
+
+<!-- ================= TODAY ================= -->
+  <section id="today" aria-labelledby="today-h">
+    <div class="sec-head">
+      <h2 id="today-h">اليوم في <span class="gold">ذاكرتك</span></h2>
+      <p>لا تنتظر أن تسأل. ذاكرة تعيد إليك ما حفظته قبل أسبوع وشهر وسنة، في وقته، فتتحول من مخزن إلى ذاكرة حية.</p>
+    </div>
+    <div class="card card-gold">
+      <div id="backup-banner" class="backup-banner" hidden></div>
+      <div id="today-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= CAPTURE ================= -->
+  <section id="capture" aria-labelledby="capture-h">
+    <div class="sec-head">
+      <h2 id="capture-h">التقاط <span class="gold">بلا تعب</span></h2>
+      <p>الصق مقالاً طويلاً أو استورد ملفاً نصياً، فتقسّمه ذاكرة وتؤرّخه وتوسمه تلقائياً. العقل الثاني يموت إن كان إطعامه متعباً.</p>
+    </div>
+    <div class="card">
+      <div class="form-grid">
+        <div class="field"><label for="cap-title">عنوان (اختياري، يُستنتج إن تركته)</label><input type="text" id="cap-title" placeholder="مثال: مقال عن حساسات الخزان" /></div>
+        <div class="field"><label for="cap-source">المصدر</label><input type="text" id="cap-source" placeholder="مثال: مقال قرأته، كتاب، محاضرة…" /></div>
+        <div class="field full"><label for="cap-text">النص الطويل</label><textarea id="cap-text" rows="7" placeholder="الصق النص كاملاً هنا…"></textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-gold" type="button" id="cap-save">احفظه في ذاكرتي</button>
+        <button class="btn" type="button" id="cap-file-btn">استيراد ملف نصي (.txt / .md)</button>
+        <input type="file" id="cap-file" accept=".txt,.md,text/plain" hidden />
+        <span class="form-msg" id="cap-msg" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= MEDIA ================= -->
+  <section id="media" aria-labelledby="media-h">
+    <div class="sec-head">
+      <h2 id="media-h">صور وصوت <span class="gold">بالعربية</span></h2>
+      <p>ارفع لقطة شاشة فتقرأ «ذاكرة» نصها العربي وتحلله وتوسمه وتؤرخه، أو سجّل صوتاً عربياً أو ارفع ملفاً صوتياً فتفرّغه نصاً. لا يُحفظ شيء قبل أن تراجع النص وتعدّله وتؤكد مراجعتك.</p>
+    </div>
+    <div class="card card-gold">
+      <p class="honesty" style="border:0;margin:0 0 16px;padding:0"><b>بصدق قبل أن تبدأ:</b> نواة «ذاكرة» لا تتصل بأحد. محرك قراءة الصور ومحرك تفريغ الصوت اختياريان ومجانيان، ويُزّلان أول مرة فقط عند ضغطك زر القراءة أو التفريغ، من شبكة توصيل المحتوى ومستودع النماذج المذكورين في وثيقة الخصوصية، ثم يعالجان الصورة والصوت على جهازك ولا يرفعانهما. إن لم تضغط الزرين، لا يحدث أي تنزيل.</p>
+      <div class="media-grid">
+        <div class="media-box">
+          <h3>لقطة شاشة أو صورة</h3>
+          <p>صور PNG أو JPEG أو WebP حتى 15 ميغابايت. تُحفظ صورة مصغرة مع الذكرى داخل خزنتك المشفرة إن فعّلت القفل.</p>
+          <button class="btn btn-gold" type="button" id="img-pick">اختر صورة</button>
+          <input type="file" id="img-file" accept="image/png,image/jpeg,image/webp" hidden />
+          <div class="form-actions">
+            <button class="btn" type="button" id="img-ocr" disabled>اقرأ النص العربي من الصورة</button>
+          </div>
+          <p class="form-msg" id="img-msg" role="status"></p>
+        </div>
+        <div class="media-box">
+          <h3>صوت عربي</h3>
+          <p>سجّل من الميكروفون بعد إذنك، أو ارفع ملفاً صوتياً حتى 50 ميغابايت وعشر دقائق. يُحفظ النص المراجَع فقط، لا التسجيل نفسه.</p>
+          <div class="form-actions" style="margin-top:0">
+            <button class="btn btn-gold" type="button" id="audio-record">ابدأ التسجيل</button>
+            <button class="btn" type="button" id="audio-pick">ارفع ملفاً صوتياً</button>
+            <input type="file" id="audio-file" accept="audio/*" hidden />
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="audio-transcribe" disabled>فرّغ الصوت نصاً عربياً</button>
+          </div>
+          <p class="form-msg" id="audio-msg" role="status"></p>
+        </div>
+      </div>
+      <progress id="media-progress" max="100" value="0" hidden></progress>
+      <div class="review-panel" id="media-review" hidden>
+        <h3>مراجعة إلزامية قبل الحفظ</h3>
+        <p class="meta" id="review-status">راجع كل كلمة ورقم. القراءة والتفريغ قد يخطئان، وذاكرتك لا تحفظ إلا ما أكدته أنت.</p>
+        <div class="review-preview">
+          <div>
+            <img id="review-img" alt="معاينة الصورة المرفوعة" hidden />
+            <audio id="review-audio" controls hidden></audio>
+          </div>
+          <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="field full"><label for="review-title">العنوان</label><input type="text" id="review-title" /></div>
+            <div class="field"><label for="review-source">المصدر</label><input type="text" id="review-source" /></div>
+            <div class="field"><label for="review-date">التاريخ</label><input type="date" id="review-date" class="ltr" /></div>
+            <div class="field full"><label for="review-tags">الوسوم <span class="hint">(افصل بينها بفاصلة، وعدّلها كما تشاء)</span></label><input type="text" id="review-tags" /></div>
+          </div>
+        </div>
+        <div class="field full"><label for="review-text">النص المقروء أو المفرّغ — عدّله حتى يطابق الأصل</label>
+          <textarea id="review-text" rows="8" placeholder="سيظهر النص هنا للمراجعة. إن تعذرت القراءة أو التفريغ، اكتبه بنفسك هنا."></textarea></div>
+        <label class="review-check"><input type="checkbox" id="review-confirm" />
+          <span><b>راجعت النص كاملاً وصححته.</b> أفهم أن الحفظ لا يتم قبل هذا التأكيد، وأن النص المحفوظ هو النص الذي أراه الآن.</span></label>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="button" id="review-save" disabled>احفظ بعد المراجعة</button>
+          <button class="btn btn-danger" type="button" id="review-cancel">إلغاء دون حفظ</button>
+          <span class="form-msg" id="review-msg" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECURITY ================= -->
+  <section id="security" aria-labelledby="security-h">
+    <div class="sec-head">
+      <h2 id="security-h">قفل <span class="gold">ذاكرتك</span></h2>
+      <p>تشفير حقيقي داخل متصفحك (AES-GCM بمفتاح مشتق من كلمة مرورك)، دون خادم ودون أن تغادر ذكرياتك جهازك.</p>
+    </div>
+    <div class="card">
+      <p id="lock-status" class="lock-status"></p>
+      <div class="form-grid">
+        <div class="field"><label for="pw-new">كلمة مرور جديدة (10 أحرف فأكثر، عبارة من أربع كلمات أفضل)</label><input type="password" id="pw-new" autocomplete="new-password" /></div>
+        <div class="field"><label for="pw-confirm">تأكيد كلمة المرور</label><input type="password" id="pw-confirm" autocomplete="new-password" /></div>
+      </div>
+      <p class="honesty"><b>تنبيه لا يقبل المساومة:</b> إن نسيت كلمة المرور وفقدت مفتاح الاسترداد معاً، ضاعت ذكرياتك نهائياً — لا نملك نسخة ولا باباً خلفياً، وهذا هو معنى أن تكون ملكك وحدك. اكتب مفتاح الاسترداد بيدك واحفظه بعيداً عن الجهاز.</p>
+      <div id="recovery-box" class="recovery-box" hidden>
+        <b>مفتاح الاسترداد — يظهر مرة واحدة، اكتبه الآن:</b>
+        <div class="recovery-key" id="recovery-key" dir="ltr"></div>
+        <button class="btn" type="button" id="recovery-copy">نسخ المفتاح</button>
+        <button class="btn btn-gold" type="button" id="recovery-done">كتبته وحفظته</button>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-gold" type="button" id="pw-set">فعّل القفل والتشفير</button>
+        <button class="btn" type="button" id="lock-now">اقفل الآن</button>
+        <button class="btn btn-danger" type="button" id="pw-remove">أزل القفل</button>
+        <span class="form-msg" id="pw-msg" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ASK ================= -->
+  <section id="ask" aria-labelledby="ask-h">
+    <div class="sec-head">
+      <h2 id="ask-h">اسأل <span class="gold">ذاكرتك</span></h2>
+      <p>ابحث بالعربية. الجواب مقاطع من نصوصك أنت ومن المكتبة، كل مقطع برقم مصدره وتاريخه — اقتباس من نص حقيقي، لا اختراع.</p>
+    </div>
+    <div class="card card-gold">
+      <form class="ask-row" id="ask-form">
+        <label class="sr-only" for="ask-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">سؤالك لذاكرتك</label>
+        <input type="text" id="ask-input" placeholder="مثال: أين كتبت عن حساس الخزان؟" autocomplete="off" />
+        <button class="btn btn-gold" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          اسأل
+        </button>
+      </form>
+      <div class="chips" id="ask-chips" aria-label="أسئلة مقترحة"></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= ADD ================= -->
+  <section id="add" aria-labelledby="add-h">
+    <div class="sec-head">
+      <h2 id="add-h">أضف <span class="gold">ذكرى</span></h2>
+      <p>نصاً أو رابطاً أو ملاحظة أو قراراً. بالتاريخ والمصدر والوسوم، حتى تجدها بعد أشهر كما كتبتها تماماً.</p>
+    </div>
+    <div class="card">
+      <form id="mem-form" novalidate>
+        <input type="hidden" id="f-id" />
+        <div class="grid">
+          <div class="field full">
+            <label for="f-title">عنوان الذكرى</label>
+            <input type="text" id="f-title" placeholder="مثال: حساس مستوى الخزان — ما تعلّمته اليوم" />
+          </div>
+          <div class="field">
+            <label for="f-type">النوع</label>
+            <select id="f-type">
+              <option value="note">ملاحظة</option>
+              <option value="text">نص محفوظ</option>
+              <option value="link">رابط</option>
+              <option value="decision">قرار</option>
+              <option value="idea">فكرة</option>
+              <option value="lesson">درس تعلّمته</option>
+              <option value="image">صورة</option>
+              <option value="audio">صوت</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">التاريخ</label>
+            <input type="date" id="f-date" class="ltr" />
+          </div>
+          <div class="field">
+            <label for="f-source">المصدر <span class="hint">(من أين جاءتك؟)</span></label>
+            <input type="text" id="f-source" placeholder="مثال: تجربتي، كتاب، محاضرة، صديق…" />
+          </div>
+          <div class="field">
+            <label for="f-url">الرابط <span class="hint">(إن وجد)</span></label>
+            <input type="url" id="f-url" class="ltr" placeholder="https://…" inputmode="url" />
+          </div>
+          <div class="field full">
+            <label for="f-tags">الوسوم <span class="hint">(افصل بينها بفاصلة)</span></label>
+            <input type="text" id="f-tags" placeholder="مثال: إلكترونيات، خزان، مشروع" />
+          </div>
+          <div class="field full">
+            <label for="f-body">نص الذكرى</label>
+            <textarea id="f-body" placeholder="اكتب ما تريد أن تتذكّره كما هو. كلما كتبت بوضوح، أجابتك ذاكرتك بدقة أكبر."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit" id="save-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+            احفظ في ذاكرتي
+          </button>
+          <button class="btn" type="button" id="clear-btn">تفريغ الحقول</button>
+          <span class="form-msg" id="form-msg" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MEMORIES ================= -->
+  <section id="memories" aria-labelledby="mem-h">
+    <div class="sec-head">
+      <h2 id="mem-h">ذكرياتي <span class="gold" id="mem-count"></span></h2>
+      <p>كل ما حفظته، ملكك وحدك على هذا الجهاز. ثبّت المهم، وعدّل، واحذف متى شئت.</p>
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="filter-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">تصفية الذكريات</label>
+      <input type="text" id="filter-input" placeholder="صفِّ ذكرياتك بكلمة…" autocomplete="off" />
+      <label class="sr-only" for="filter-type" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">تصفية بحسب النوع</label>
+      <select id="filter-type">
+        <option value="">كل الأنواع</option>
+        <option value="note">ملاحظات</option>
+        <option value="text">نصوص</option>
+        <option value="link">روابط</option>
+        <option value="decision">قرارات</option>
+        <option value="idea">أفكار</option>
+        <option value="lesson">دروس</option>
+        <option value="image">صور</option>
+        <option value="audio">صوت</option>
+      </select>
+    </div>
+    <div class="tagbar" id="tagbar" aria-label="التصفية بالوسوم"></div>
+    <div id="mem-list"></div>
+  </section>
+
+  <!-- ================= LIBRARY ================= -->
+  <section id="library" aria-labelledby="lib-h">
+    <div class="sec-head">
+      <h2 id="lib-h">مكتبة <span class="gold">المعرفة</span></h2>
+      <p>مواد صغيرة موثّقة مدمجة في «ذاكرة» نفسها، تُبحث مع ذكرياتك وتظهر مصادرها منفصلة عنها بوضوح.</p>
+    </div>
+    <div class="mem-grid" id="lib-list"></div>
+  </section>
+
+  <!-- ================= PRINCIPLES ================= -->
+  <section aria-labelledby="pr-h">
+    <div class="sec-head">
+      <h2 id="pr-h">لماذا <span class="gold">ذاكرة</span> مختلفة؟</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+        <h3>ملكك وحدك</h3>
+        <p>لا حساب ولا خادم ولا اشتراك يملك ذاكرتك. بياناتك في متصفحك، وتصديرها وحذفها بيدك في أي لحظة.</p>
+      </div>
+      <div class="principle">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <h3>جواب بمصدر، أو اعتراف</h3>
+        <p>كل مقطع في الجواب من نص حقيقي محفوظ، برقم مصدره وتاريخه. وإن غاب المصدر، تعترف «ذاكرة» ولا تخترع.</p>
+      </div>
+      <div class="principle">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M2 8.82a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/><path d="m3 3 18 18"/></svg></div>
+        <h3>يعمل دون إنترنت</h3>
+        <p>حفظ وبحث وإجابة ومصادر، كلها على جهازك. محركا الصور والصوت الاختياريان يحتاجان تنزيلاً أول مرة فقط، ثم يعملان على الجهاز.</p>
+      </div>
+      <div class="principle">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></div>
+        <h3>يفهم عربيتك</h3>
+        <p>اسأل بالعربية واخلط مصطلحاً إنجليزياً إن احتجت؛ البحث يطابق الصيغ والمرادفات ويعيدك إلى نصك الأصلي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATA ================= -->
+  <section id="data" aria-labelledby="data-h">
+    <div class="sec-head">
+      <h2 id="data-h">بياناتي <span class="gold">بيدي</span></h2>
+      <p>صدّر نسخة احتياطية بصيغة مفتوحة، واستوردها على أي جهاز، واحذف كل شيء متى أردت.</p>
+    </div>
+    <div class="card">
+      <div class="data-actions">
+        <button class="btn btn-gold" type="button" id="export-json">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+          تصدير نسخة احتياطية
+        </button>
+        <button class="btn" type="button" id="export-encrypted">تصدير نسخة مشفّرة</button>
+        <button class="btn" type="button" id="export-txt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>
+          تصدير كنص مقروء
+        </button>
+        <button class="btn" type="button" id="import-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 19h16"/></svg>
+          استيراد نسخة
+        </button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+        <input type="password" id="import-pw" placeholder="كلمة مرور النسخة المشفّرة عند الاستيراد" autocomplete="off" style="max-width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.04)" />
+        <button class="btn" type="button" id="load-samples">تحميل 20 ذكرى تجريبية للتجربة</button>
+        <button class="btn btn-danger" type="button" id="delete-all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2L7 6"/></svg>
+          حذف كل ذكرياتي
+        </button>
+      </div>
+      <p class="honesty">
+        <b>بصدق:</b> ذكرياتك محفوظة في متصفح هذا الجهاز فقط، ولا تغادره أبداً — لكن مسح بيانات المتصفح أو ضياع الجهاز قد يمحوها،
+        فصدّر نسخة احتياطية بين حين وآخر واحتفظ بها في مكانين، وذاكرة ستذكّرك بنفسها إن تأخرت. وإن فعّلت القفل فذكرياتك مشفّرة، ونسيان كلمة المرور ومفتاح الاسترداد معاً يعني ضياعها نهائياً. و«ذاكرة» لا تعرف إلا ما تحفظه أنت فيها:
+        لا تسجيل خفياً، ولا ميكروفون يعمل وحده، وجوابها بحثٌ في نصوصك المحفوظة يقتبس منها كما هي. الاستثناء الوحيد المعلن: محركا الصور والصوت الاختياريان يُزّلان أول مرة عند ضغطك زرهما، ويعالجان ملفك على جهازك.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">ذاكرة</div>
+    <p>عقلك الثاني، ملكك وحدك، يجيبك بمصدر — ويعترف حين لا يعرف.</p>
+    <p class="maker">صنعه المهندس محمد الحاتم</p>
+  </div>
+</footer>
+
+<div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <div class="row">
+      <button class="btn btn-danger" type="button" id="modal-yes">نعم، تابع</button>
+      <button class="btn" type="button" id="modal-no">تراجع</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<div class="lock-overlay" id="lock-overlay" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+  <div class="lock-card">
+    <h2 id="lock-title">ذاكرة</h2>
+    <p>ذاكرتك مقفلة ومشفّرة، ملكك وحدك.</p>
+    <input type="password" id="lock-pw" placeholder="كلمة المرور" autocomplete="current-password" />
+    <button class="btn btn-gold" type="button" id="lock-open">افتح ذاكرتي</button>
+    <input type="text" id="lock-recovery" placeholder="أو مفتاح الاسترداد" autocomplete="off" dir="ltr" style="text-align:center" />
+    <button class="btn" type="button" id="lock-recovery-open">افتح بمفتاح الاسترداد</button>
+    <p class="lock-err" id="lock-err" role="alert"></p>
+  </div>
+</div>
+
+<script id="dhakira-core">
+/* ===== Dhakira core: Arabic normalization + extractive, sourced search =====
+   Pure logic, no DOM. The answer is always excerpts from real saved text;
+   when nothing matches strongly enough, found=false (admit, never invent). */
+(function (global) {
+  "use strict";
+
+  var STOP = {};
+  ("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون تكون هذا هذه ذلك تلك الذي التي الذين " +
+   "مع بعد قبل عند لدى بين غير كل أي أيضا قد لقد ثم أو أم بل لكن حتى إذا لو كي لكي لأن كما " +
+   "أنا نحن أنت أنتم هو هي هم هن لي لك له لها لنا لكم به بها فيه فيها منه منها عليه عليها " +
+   "هل ماذا متى أين لماذا كم كيف " +
+   "the a an and or of to in on for is are was were i you he she it we they my your his her what when where who how why"
+  ).split(/\s+/).forEach(function (w) { STOP[normalizeWord(w)] = true; });
+
+  function normalizeWord(w) {
+    return String(w || "")
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")          // diacritics + tatweel
+      .replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+      .toLowerCase();
+  }
+
+  /* Light Arabic stemming: strip definite article + common suffixes. */
+  function stem(w) {
+    w = normalizeWord(w).replace(/[^\u0600-\u06FFa-z0-9]/g, "");
+    if (w.length > 4 && w.indexOf("ال") === 0) w = w.slice(2);
+    if (w.length > 4 && (w.indexOf("وال") === 0 || w.indexOf("بال") === 0 || w.indexOf("فال") === 0)) w = w.slice(3);
+    var suffixes = ["هما", "كما", "هم", "هن", "ها", "نا", "كم", "كن", "ني", "ات", "ون", "ين", "ان", "ه", "ي"];
+    for (var i = 0; i < suffixes.length; i++) {
+      var s = suffixes[i];
+      if (w.length - s.length >= 3 && w.slice(-s.length) === s) { w = w.slice(0, -s.length); break; }
+    }
+    return w;
+  }
+
+  function tokenize(text) {
+    var out = [];
+    String(text || "").split(/[\s،؛؟!?.:;()"«»\[\]{}|/\\\-–—_+=*&%$#@~`'’]+/)
+      .map(stem).forEach(function (w) {
+        if (w.length < 2 || STOP[w]) return;
+        out.push(w);
+        /* Arabic clitics: بنسخة / للخزان / والمضخة also index their bare stem */
+        if (w.length >= 5 && "وبلف".indexOf(w.charAt(0)) !== -1) {
+          var bare = w.slice(1);
+          if (bare.length >= 3 && !STOP[bare]) out.push(bare);
+        }
+      });
+    return out;
+  }
+
+  /* Synonym groups: searching one term also matches its kin, at lower weight. */
+  var SYN_GROUPS = [
+    ["حساس", "مستشعر", "sensor"],
+    ["خزان", "tank"],
+    ["مضخة", "مضخه", "pump"],
+    ["هاتف", "phone"],
+    ["حاسوب", "كمبيوتر", "لابتوب", "computer", "laptop"],
+    ["دورة", "تدريب", "course"],
+    ["طالب", "متدرب", "تلميذ"],
+    ["ري", "سقي", "irrigation"],
+    ["تربة", "تربه", "soil"],
+    ["ماء", "مياه", "water"],
+    ["كهرباء", "تيار", "electricity"],
+    ["بطارية", "بطاريه", "شحن", "battery"],
+    ["نسخ", "احتياطي", "backup"],
+    ["كلمة", "مرور", "password"],
+    ["احتيال", "نصب", "خداع", "scam"],
+    ["تقنية", "technology"],
+    ["اجتماع", "لقاء", "meeting"],
+    ["كتاب", "قراءة", "قرأ"],
+    ["سفر", "رحلة", "طيران"],
+    ["نوم", "أرق", "sleep"],
+    ["لوحة", "اردوينو", "arduino", "esp32"],
+    ["مصباح", "إضاءة", "إنارة", "ضوء"],
+    ["حرارة", "سخونة", "temperature"],
+    ["مسافة", "بعد", "distance"],
+    ["حركة", "motion"],
+    ["سعر", "ثمن", "كلفة", "تكلفة"],
+    ["شراء", "اشتريت", "اشتري"],
+    ["قرار", "اخترت", "اختيار"],
+    ["موقع", "ويب", "website"],
+    ["صحة", "طبيب", "دكتور"],
+    ["لغة", "انجليزية", "english"],
+    ["فاتورة", "فواتير", "bill"],
+    ["حديقة", "نبات", "زرع", "شجرة"],
+    ["فكرة", "مشروع", "تطبيق"],
+    ["موعد", "تذكير"],
+    ["عمل", "وظيفة"],
+    ["مال", "نقود"],
+    ["ذاكرة", "تذكر", "نسيان", "memory"],
+    ["مصدر", "مصادر", "توثيق", "source"],
+    ["انترنت", "إنترنت", "شبكة", "internet", "offline"]
+  ];
+  var SYN = {};
+  SYN_GROUPS.forEach(function (g) {
+    var stems = g.map(stem);
+    stems.forEach(function (s) {
+      SYN[s] = SYN[s] || {};
+      stems.forEach(function (o) { if (o !== s) SYN[s][o] = true; });
+    });
+  });
+
+  function queryTerms(query) {
+    var terms = tokenize(query);
+    var seen = {}, out = [];
+    terms.forEach(function (t) { if (!seen[t]) { seen[t] = true; out.push(t); } });
+    return out;
+  }
+
+  function fieldTokens(item) {
+    return {
+      title: tokenize(item.title),
+      tags: tokenize((item.tags || []).join(" ")),
+      body: tokenize(item.body),
+      source: tokenize(item.source || "")
+    };
+  }
+
+  function countIn(tokens, term) {
+    var n = 0;
+    for (var i = 0; i < tokens.length; i++) if (tokens[i] === term) n++;
+    return n;
+  }
+
+  function scoreItem(item, terms, rawQuery) {
+    var f = fieldTokens(item);
+    var score = 0, matched = [], matchedExact = 0;
+    terms.forEach(function (t) {
+      var best = 0;
+      var inTitle = countIn(f.title, t), inTags = countIn(f.tags, t),
+          inBody = countIn(f.body, t), inSource = countIn(f.source, t);
+      if (inTitle) best = Math.max(best, 6);
+      if (inTags) best = Math.max(best, 5);
+      if (inBody) best = Math.max(best, 3 + Math.min(inBody - 1, 2));
+      if (inSource) best = Math.max(best, 2);
+      if (best > 0) { matchedExact++; matched.push(t); score += best; return; }
+      /* synonym match, half weight */
+      var syns = SYN[t] ? Object.keys(SYN[t]) : [];
+      for (var i = 0; i < syns.length; i++) {
+        var s = syns[i];
+        if (countIn(f.title, s) || countIn(f.tags, s)) { best = Math.max(best, 3); }
+        else if (countIn(f.body, s)) { best = Math.max(best, 1.6); }
+      }
+      if (best > 0) { matched.push(t); score += best; }
+    });
+    /* phrase bonus on normalized text */
+    var phrase = normalizeWord(rawQuery).replace(/\s+/g, " ").trim();
+    if (phrase.length > 5) {
+      var hay = normalizeWord((item.title || "") + " " + (item.body || ""));
+      if (hay.indexOf(phrase) !== -1) score += 8;
+    }
+    return { score: score, matched: matched, matchedExact: matchedExact, coverage: terms.length ? matched.length / terms.length : 0 };
+  }
+
+  function splitSentences(body) {
+    return String(body || "").split(/(?<=[.؟!…])\s+|\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function bestExcerpt(item, terms) {
+    var sentences = splitSentences(item.body);
+    if (!sentences.length) return item.title || "";
+    var expanded = {};
+    terms.forEach(function (t) {
+      expanded[t] = 2;
+      if (SYN[t]) Object.keys(SYN[t]).forEach(function (s) { expanded[s] = Math.max(expanded[s] || 0, 1); });
+    });
+    var scored = sentences.map(function (s, idx) {
+      var toks = tokenize(s), sc = 0;
+      toks.forEach(function (tk) { if (expanded[tk]) sc += expanded[tk]; });
+      return { s: s, sc: sc, idx: idx };
+    }).filter(function (x) { return x.sc > 0; })
+      .sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+    if (!scored.length) return sentences[0].slice(0, 280);
+    var picked = scored.slice(0, 2).sort(function (a, b) { return a.idx - b.idx; });
+    return picked.map(function (x) { return x.s; }).join(" ");
+  }
+
+  /* Search personal memories first, then the built-in library.
+     A result must clear a real threshold, else we admit absence. */
+  function search(query, personal, library, limit) {
+    limit = limit || 5;
+    var terms = queryTerms(query);
+    if (!terms.length) return { found: false, reason: "empty", terms: terms, results: [] };
+    function rank(items, origin) {
+      return (items || []).map(function (item) {
+        var r = scoreItem(item, terms, query);
+        return { item: item, origin: origin, score: r.score, matched: r.matched, matchedExact: r.matchedExact, coverage: r.coverage };
+      }).filter(function (r) {
+        /* Strict gate: one stray word in a title is not an answer.
+           Admitting absence beats inventing relevance. */
+        if (terms.length === 1) return r.score >= 3;
+        if (terms.length === 2) return r.matched.length >= 2 || r.score >= 10;
+        return r.matched.length >= 2 && (r.coverage >= 0.34 || r.score >= 12);
+      }).sort(function (a, b) { return b.score - a.score; });
+    }
+    var mine = rank(personal, "personal");
+    var lib = rank(library, "library");
+    var results = mine.concat(lib).slice(0, limit).map(function (r) {
+      r.excerpt = bestExcerpt(r.item, terms);
+      return r;
+    });
+    return {
+      found: results.length > 0,
+      reason: results.length ? "ok" : "absent",
+      terms: terms,
+      personalCount: mine.length,
+      libraryCount: lib.length,
+      results: results
+    };
+  }
+
+  /* ---------- Built-in knowledge library (small, honest, dated) ---------- */
+  var LIB_DATE = "2026-12-16";
+  var LIBRARY = [
+    { id: "lib-1", title: "حساس الموجات فوق الصوتية لقياس مستوى الخزان", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — إلكترونيات عملية", tags: ["حساس", "خزان", "مضخة", "إلكترونيات"],
+      body: "حساس الموجات فوق الصوتية HC-SR04 يقيس المسافة إلى سطح الماء في الخزان دون أن يلامسه، فيعرف مستوى الماء من ارتفاع الحساس ناقص المسافة المقاسة. مداه العملي من سنتيمترين إلى نحو أربعة أمتار، ويتأثر ببخار الماء والرغوة على السطح. القاعدة الآمنة: إذا فشلت القراءة أو خرجت عن المدى، لا تشغّل المضخة، واعتبر الحالة خطأ يحتاج فحصاً." },
+    { id: "lib-2", title: "سلامة تشغيل المضخة مع لوحة تحكم", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — سلامة كهربائية", tags: ["مضخة", "سلامة", "كهرباء", "لوحة"],
+      body: "لا توصّل مضخة تعمل بجهد الشبكة مباشرة بلوحة تحكم صغيرة أبداً. استخدم مرحّلاً أو كونتاكتوراً مناسباً لحمل المضخة مع عزل كامل بين دائرة التحكم ودائرة القدرة، وصمّم منطقاً يوقف المضخة عند امتلاء الخزان وعند خطأ الحساس معاً. جرّب أولاً بمصباح صغير بدل المضخة حتى تتحقق من المنطق كله بأمان." },
+    { id: "lib-3", title: "الري بحسب رطوبة التربة", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — زراعة ذكية", tags: ["ري", "تربة", "ماء", "حديقة"],
+      body: "حساس رطوبة التربة السعوي أدق وأطول عمراً من الحساس المقاوم الذي يتآكل مع الوقت. عايِر الحساس في تربة جافة تماماً ثم في تربة مشبعة بالماء، واجعل قرار الري بين العتبتين لا عند قراءة واحدة متذبذبة. الري القليل المتكرر صباحاً أفضل من الغمر النادر، ويقلل تبخر الماء." },
+    { id: "lib-4", title: "النسخ الاحتياطي: قاعدة النسخ الثلاث", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — حماية البيانات", tags: ["نسخ احتياطي", "بيانات", "أمان"],
+      body: "القاعدة العملية لحماية ملفاتك: ثلاث نسخ من البيانات، على وسيطين مختلفين، وإحدى النسخ خارج مكان العمل. نسخة واحدة على الجهاز نفسه ليست نسخة احتياطية، لأن عطلاً واحداً أو حذفاً واحداً يمحو الأصل والنسخة معاً. اختبر استعادة نسخة كل فترة، فالنسخة التي لم تُختبر استعادتها وعدٌ لا ضمان." },
+    { id: "lib-5", title: "كلمات مرور قوية دون حفظها كلها", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — أمن رقمي", tags: ["كلمة مرور", "أمان", "حسابات"],
+      body: "عبارة مرور طويلة من أربع كلمات عشوائية أقوى وأسهل تذكراً من كلمة قصيرة معقدة. لا تعيد استخدام كلمة المرور نفسها في حسابين، وفعّل التحقق بخطوتين حيثما أمكن. لا تشارك رمز التحقق الذي يصلك مع أي شخص مهما ادعى أنه من البنك أو الشركة، فالجهات الحقيقية لا تطلبه أبداً." },
+    { id: "lib-6", title: "علامات رسالة الاحتيال", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — وعي رقمي", tags: ["احتيال", "رسائل", "أمان"],
+      body: "رسالة الاحتيال تستعجلك عادة: حسابك سيُغلق اليوم، أو ربحت جائزة وتحتاج دفع رسم صغير أولاً. تحقق من عنوان المرسل حرفاً حرفاً، ولا تضغط الرابط داخل الرسالة بل ادخل إلى الموقع الرسمي بنفسك. أي جهة تطلب رمز التحقق أو كلمة المرور أو تحويلاً فورياً لشخص مجهول هي علامة خطر، فتوقف وتحقق من قناة رسمية مستقلة." },
+    { id: "lib-7", title: "لماذا يجيب البحث الموثّق بالمصادر؟", type: "note", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — منهجية معرفة", tags: ["مصادر", "بحث", "توثيق", "معرفة"],
+      body: "الجواب المقنع ليس دائماً جواباً صحيحاً. البحث الموثّق يقيّد الجواب بنصوص حقيقية محفوظة، ويربط كل ادعاء برقم مصدره وتاريخه، فيستطيع القارئ أن يفتح الأصل ويتحقق بنفسه. وحين يغيب المصدر، الاعتراف بالغياب أشرف من اختراع جواب." },
+    { id: "lib-8", title: "إطالة عمر بطارية الهاتف والحاسوب", type: "lesson", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — صيانة أجهزة", tags: ["بطارية", "هاتف", "حاسوب"],
+      body: "بطاريات الليثيوم تعيش أطول حين تبقى غالباً بين عشرين وثمانين بالمئة من الشحن، وتتجنب الحرارة العالية أثناء الشحن. الشاحن الرديء والشحن طوال الليل في مكان حار يقصّران عمر البطارية. إذا انتفخت البطارية أو سخنت بشدة دون سبب، توقف عن استخدامها واستبدلها فوراً لأنها خطر حقيقي." },
+    { id: "lib-9", title: "التمثيل الضوئي باختصار", type: "note", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — علوم عامة", tags: ["نبات", "علوم", "ضوء"],
+      body: "التمثيل الضوئي عملية تصنع بها النباتات غذاءها من ضوء الشمس والماء وثاني أكسيد الكربون، وتنتج الأكسجين الذي نتنفسه. تحدث العملية داخل البلاستيدات الخضراء بفضل صبغة الكلوروفيل. لهذا تحتاج النباتات ضوءاً كافياً وماءً منتظماً، وتضعف في الظل الدائم." },
+    { id: "lib-10", title: "كيف يعمل الإنترنت ببساطة؟", type: "note", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — تقنية عامة", tags: ["إنترنت", "شبكة", "تقنية"],
+      body: "الإنترنت شبكة شبكات تتبادل البيانات في حزم صغيرة تسلك طرقاً مختلفة ثم تتجمع عند الوصول. لكل جهاز عنوان رقمي يعرف به، وتترجم أسماء المواقع إلى عناوين عبر نظام أسماء النطاقات. حين تنقطع الشبكة تتوقف الخدمات السحابية، أما ما هو محفوظ على جهازك فيبقى يعمل." },
+    { id: "lib-11", title: "النوم والذاكرة", type: "note", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — صحة عامة", tags: ["نوم", "ذاكرة", "صحة"],
+      body: "أثناء النوم العميق يثبّت الدماغ ما تعلمه الإنسان في يومه وينقله إلى ذاكرة أطول أجلاً. قلة النوم تضعف الانتباه والاسترجاع في اليوم التالي حتى لو شعر الإنسان أنه اعتادها. موعد نوم ثابت وتقليل الشاشات قبل النوم بساعة يساعدان أكثر من أي منبّه." },
+    { id: "lib-12", title: "قاعدة القرار المكتوب", type: "decision", date: LIB_DATE,
+      source: "مكتبة ذاكرة المدمجة — منهجية عمل", tags: ["قرار", "عمل", "توثيق"],
+      body: "اكتب قرارك وسببه وتاريخه لحظة اتخاذه، لا بعد أشهر من ذاكرتك المتحيزة. بعد زمن ستعرف لماذا اخترت، وهل تغيرت الظروف أم تغير مزاجك فقط. القرار المكتوب يحميك من إعادة مناقشة محسومة، ويكشف لك نمط أخطائك المتكرر بصدق." }
+  ];
+
+  /* ---------- Sample memories (clearly labelled, deletable) ---------- */
+  var SAMPLES = [
+    ["حساس الخزان: أين قرأت عنه؟", "note", "2026-11-18", "تجربتي في الورشة", ["حساس", "خزان", "إلكترونيات"],
+     "ركّبت حساس موجات فوق صوتية فوق الخزان وقرأت عنه في ملاحظاتي القديمة: يقيس المسافة إلى سطح الماء دون ملامسة. إذا خرجت القراءة عن المدى فلا تشغّل المضخة أبداً. الدرس: خطأ الحساس يجب أن يعني التوقف لا التشغيل."],
+    ["قرار: لا مضخة مباشرة على اللوحة", "decision", "2026-11-20", "قراري بعد تجربة", ["مضخة", "سلامة", "قرار"],
+     "قررت ألا أوصّل المضخة مباشرة بلوحة التحكم مهما بدا الأمر أبسط. سأستخدم مرحّلاً معزولاً وأجرّب أولاً بمصباح صغير. سبب القرار: سلامة اللوحة وسلامتي قبل سرعة الإنجاز."],
+    ["ري الحديقة بحسب التربة", "lesson", "2026-11-22", "تجربة الحديقة", ["ري", "تربة", "حديقة"],
+     "حساس رطوبة التربة السعوي أعطاني قراءات ثابتة بعد معايرته في تربة جافة ومشبعة. صرت أروي صباحاً بكميات قليلة متكررة، فقلّ استهلاك الماء وتحسّن نمو النبات."],
+    ["دورة تقنية: خطة الجلسات", "note", "2026-11-25", "تحضيري للدورة", ["دورة", "تقنية", "تعليم"],
+     "خطة الدورة التقنية عشر جلسات، كل جلسة ساعتان، بأدوات مجانية فقط. الجلسة الأولى تجريبية مجانية، والهدف أن يخرج كل طالب بمشروع عملي لمهمة حقيقية واحدة من عمله."],
+    ["اجتماع الفريق: ما اتفقنا عليه", "note", "2026-11-27", "اجتماع الفريق", ["اجتماع", "فريق", "عمل"],
+     "اتفقنا في الاجتماع على أن نبدأ بمجموعة صغيرة من الطلاب، ونقيس النتائج قبل أي توسع. كل واحد مسؤول عن مهمة واحدة واضحة، والاجتماع القادم بعد أسبوع لمراجعة التقدم."],
+    ["كتاب قرأته عن العادات", "text", "2026-11-29", "كتاب عن بناء العادات", ["كتاب", "قراءة", "عادات"],
+     "أهم فكرة من الكتاب: لا ترتفع إلى مستوى أهدافك بل تنخفض إلى مستوى أنظمتك. العادة الصغيرة اليومية تتغلب على الحماس الكبير المتقطع. سأطبق ذلك على تعلم الإنجليزية عشرين دقيقة يومياً."],
+    ["وصفة شوربة العدس", "note", "2026-12-01", "وصفة العائلة", ["طعام", "وصفة"],
+     "شوربة العدس: كوب عدس أحمر مغسول، بصلة مفرومة، ملعقة كمون، وملح في النهاية. تُسلق حتى تذوب ثم تُخفق وتُقدّم مع عصرة ليمون وخبز محمّص."],
+    ["رحلة إلى دمشق: ما يجب أخذه", "note", "2026-12-02", "تخطيطي للسفر", ["سفر", "رحلة"],
+     "قبل رحلة دمشق: شاحن الهاتف، نسخة من الأوراق المهمة، ومبلغ نقدي احتياطي. أصل قبل الموعد بساعة، وأترك نسخة احتياطية من ملفاتي في البيت."],
+    ["بطارية هاتفي تضعف بسرعة", "note", "2026-12-03", "ملاحظتي اليومية", ["هاتف", "بطارية"],
+     "لاحظت أن بطارية الهاتف تنفد قبل المساء منذ أسبوع. سأقلل سطوع الشاشة وأوقف التطبيقات في الخلفية، وأشحن بين عشرين وثمانين بالمئة قدر الإمكان."],
+    ["نسخة احتياطية من ملفاتي", "decision", "2026-12-04", "قراري", ["نسخ احتياطي", "بيانات", "قرار"],
+     "قررت أن أنسخ ملفاتي المهمة على قرصين منفصلين كل جمعة، ونسخة ثالثة عند أخي. سبب القرار: ضياع ملفات الدورة مرة واحدة علّمني أن النسخة الواحدة ليست نسخة."],
+    ["قرار شراء حاسوب جديد مؤجل", "decision", "2026-12-05", "حساباتي", ["شراء", "حاسوب", "قرار", "مال"],
+     "أجّلت شراء حاسوب جديد إلى أن أجمع ثمنه كاملاً دون دين. حاسوبي الحالي بذاكرة ثمانية غيغابايت يكفي إن نظّفت مساحته وعملت على الشاحن دائماً لأن بطاريته ضعيفة."],
+    ["فكرة موقع لتعليم البرمجة", "idea", "2026-12-06", "فكرتي", ["موقع", "فكرة", "تعليم"],
+     "فكرة موقع عربي يعلّم البرمجة بمشاريع صغيرة من الحياة اليومية، كل درس ينتهي بشيء يعمل فعلاً. الاسم يجب أن يكون عربياً بسيطاً يفهمه المبتدئ من أول مرة."],
+    ["نومي تحسّن بعد إبعاد الهاتف", "lesson", "2026-12-07", "تجربتي", ["نوم", "صحة"],
+     "منذ أبعدت الهاتف عن السرير قبل النوم بساعة صرت أنام أعمق وأستيقظ أنشط. الدرس: الشاشة قبل النوم تسرق جودة النوم ولو نمت ساعات كافية."],
+    ["تعلم الإنجليزية: كلمات هذا الأسبوع", "note", "2026-12-08", "دفتر اللغة", ["لغة", "إنجليزية"],
+     "كلمات الأسبوع في الإنجليزية: reliable بمعنى موثوق، وdeadline بمعنى الموعد النهائي، وbackup بمعنى نسخة احتياطية. سأستخدم كل كلمة في جملة من عملي حتى تثبت."],
+    ["فاتورة الكهرباء ارتفعت", "note", "2026-12-09", "فاتورة الشهر", ["فاتورة", "كهرباء", "مال"],
+     "فاتورة الكهرباء هذا الشهر أعلى من المعتاد بسبب المدفأة. سأعزل النوافذ وأشغّل المدفأة في غرفة واحدة فقط، وأقارن الفاتورة القادمة."],
+    ["صيانة الدراجة قبل الشتاء", "note", "2026-12-10", "ورشة الحي", ["صيانة", "شتاء"],
+     "فحصت فرامل الدراجة وزيّت السلسلة ونفخت الإطارات قبل الشتاء. الميكانيكي نصح بتغيير سلك الفرامل الخلفي خلال شهر."],
+    ["شجرة الليمون تحتاج تقليماً", "note", "2026-12-11", "حديقتي", ["حديقة", "شجرة", "نبات"],
+     "شجرة الليمون في الحديقة تحتاج تقليم الأغصان الجافة في نهاية الشتاء، وسماداً عضوياً حول الجذع. أوراقها صفراء قليلاً وربما تحتاج حديداً."],
+    ["فكرة تطبيق ذاكرة شخصية", "idea", "2026-12-12", "فكرتي", ["فكرة", "تطبيق", "ذاكرة"],
+     "فكرة تطبيق عقل ثانٍ عربي يحفظ ما أقرأه وأقرره، ويجيبني بمصادر مرقمة من ذاكرتي دون إنترنت. إن لم يجد مصدراً اعترف ولا يخترع. هذه الفكرة تستحق أن تُبنى بعناية."],
+    ["موعد طبيب الأسنان", "note", "2026-12-13", "عيادة الأسنان", ["موعد", "طبيب", "صحة"],
+     "موعد طبيب الأسنان يوم الخميس القادم الساعة العاشرة صباحاً لتنظيف وفحص. أخذت إجازة ساعتين من العمل، ويجب أن أصل قبل الموعد بربع ساعة."],
+    ["كلمة مرور حسابي البنكي", "note", "2026-12-14", "تنبيه لنفسي", ["كلمة مرور", "أمان"],
+     "تنبيه لنفسي: لا أشارك كلمة مرور حسابي البنكي ولا رمز التحقق مع أي شخص أبداً، ولا أكتب الكلمة نفسها في أي ملاحظة. من يطلب الرمز فهو محتال مهما ادعى."]
+  ].map(function (r, i) {
+    return { id: "sample-" + (i + 1), title: r[0], type: r[1], date: r[2], source: r[3], tags: r[4], body: r[5], url: "", pinned: false, sample: true };
+  });
+
+  global.DhakiraCore = {
+    normalizeWord: normalizeWord, stem: stem, tokenize: tokenize,
+    queryTerms: queryTerms, search: search, bestExcerpt: bestExcerpt,
+    LIBRARY: LIBRARY, SAMPLES: SAMPLES
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = global.DhakiraCore;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="dhakira-v2-logic">
+/* ===== Dhakira v2 logic: capture splitting, auto-tags, forgetting reminders,
+   and the encrypted vault (AES-GCM, PBKDF2). Pure/testable, no DOM. ===== */
+(function (global) {
+  "use strict";
+  var Core = global.DhakiraCore;
+
+  function splitLongText(text, maxLen) {
+    maxLen = maxLen || 900;
+    var paras = String(text || "").replace(/\r\n/g, "\n").split(/\n{2,}/)
+      .map(function (p) { return p.trim(); }).filter(Boolean);
+    var chunks = [], cur = "";
+    function pushCur() { if (cur.trim()) chunks.push(cur.trim()); cur = ""; }
+    paras.forEach(function (p) {
+      if (p.length > maxLen) {
+        pushCur();
+        var sentences = p.split(/(?<=[.؟!…])\s+/), buf = "";
+        sentences.forEach(function (s) {
+          if ((buf + " " + s).length > maxLen && buf) { chunks.push(buf.trim()); buf = s; }
+          else buf = buf ? buf + " " + s : s;
+          while (buf.length > maxLen) { chunks.push(buf.slice(0, maxLen)); buf = buf.slice(maxLen); }
+        });
+        if (buf.trim()) chunks.push(buf.trim());
+      } else if ((cur + "\n\n" + p).length > maxLen && cur) { pushCur(); cur = p; }
+      else cur = cur ? cur + "\n\n" + p : p;
+    });
+    pushCur();
+    return chunks;
+  }
+
+  function autoTags(text, limit) {
+    limit = limit || 6;
+    var counts = {};
+    Core.tokenize(text).forEach(function (t) { if (t.length > 2) counts[t] = (counts[t] || 0) + 1; });
+    return Object.keys(counts).filter(function (t) { return counts[t] >= 2; })
+      .sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, limit);
+  }
+
+  function inferTitle(text) {
+    var first = String(text || "").trim().split(/\n/)[0].trim();
+    if (first.length > 70) first = first.slice(0, 70).replace(/\s+\S*$/, "") + "…";
+    return first || "نص ملتقط";
+  }
+
+  function daysBetween(a, b) { /* ISO dates */
+    return Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 86400000);
+  }
+  function dueMemories(memories, todayISO) {
+    var out = [];
+    (memories || []).forEach(function (m) {
+      if (!m.date) return;
+      var d = daysBetween(m.date, todayISO);
+      var label = d === 7 ? "قبل أسبوع" : d === 30 ? "قبل شهر" :
+        (d >= 364 && d <= 366) ? "قبل سنة" :
+        (d > 0 && m.date.slice(5) === todayISO.slice(5)) ? "في مثل هذا اليوم" : null;
+      if (label) out.push({ memory: m, daysAgo: d, label: label });
+    });
+    return out.sort(function (a, b) { return a.daysAgo - b.daysAgo; });
+  }
+
+  /* ---------- input hardening ---------- */
+  function sanitizeUrl(u) {
+    var s = String(u || "").trim();
+    return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+  }
+  function sanitizeAttachment(a) {
+    if (!a || typeof a !== "object") return null;
+    var kind = a.kind === "image" ? "image" : a.kind === "audio" ? "audio" : "";
+    if (!kind) return null;
+    var thumb = String(a.thumb || "");
+    /* Only raster data-URL thumbnails created by the app itself; never SVG or external URLs. */
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(thumb) || thumb.length > 450000) thumb = "";
+    if (kind === "image" && !thumb) return null;
+    return { kind: kind, thumb: thumb, name: String(a.name || "").slice(0, 160),
+      mime: String(a.mime || "").slice(0, 80),
+      duration: Math.max(0, Math.min(36000, Number(a.duration) || 0)) };
+  }
+  function canSaveMediaReview(r) {
+    return !!(r && r.reviewed === true && String(r.title || "").trim() && String(r.text || "").trim());
+  }
+  function normalizeMemory(m) {
+    if (!m || typeof m !== "object") return null;
+    var title = String(m.title || "").slice(0, 300).trim();
+    var body = String(m.body || "").slice(0, 100000).trim();
+    if (!title || !body) return null;
+    var types = { note: 1, text: 1, link: 1, decision: 1, idea: 1, lesson: 1, image: 1, audio: 1 };
+    return { id: String(m.id || "").slice(0, 80) || ("m-" + Math.random().toString(36).slice(2, 10)),
+      title: title, body: body, type: types[m.type] ? m.type : "note",
+      date: /^\d{4}-\d{2}-\d{2}$/.test(m.date || "") ? m.date : "",
+      source: String(m.source || "ذاكرتي").slice(0, 200),
+      url: sanitizeUrl(m.url),
+      tags: Array.isArray(m.tags) ? m.tags.map(function (t) { return String(t).slice(0, 40); }).filter(Boolean).slice(0, 12) : [],
+      pinned: !!m.pinned, sample: !!m.sample,
+      origin: ["image", "audio"].indexOf(m.origin) >= 0 ? m.origin : "text",
+      reviewed: !!m.reviewed, attachment: sanitizeAttachment(m.attachment) };
+  }
+
+  /* ---------- encrypted vault ---------- */
+  var subtle = (global.crypto && global.crypto.subtle) || null;
+  var ITER = 600000; /* OWASP-recommended PBKDF2-HMAC-SHA256 work factor */
+  function b64(buf) { var s = "", b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function unb64(s) { var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b.buffer; }
+  function rand(n) { return global.crypto.getRandomValues(new Uint8Array(n)); }
+  function deriveKey(secret, salt, iterations) {
+    return subtle.importKey("raw", new TextEncoder().encode(secret), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iterations || ITER, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      });
+  }
+  function aesEncrypt(key, plaintext) {
+    var iv = rand(12);
+    return subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(plaintext))
+      .then(function (ct) { return { iv: b64(iv.buffer), data: b64(ct) }; });
+  }
+  function aesDecrypt(key, box) {
+    return subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(unb64(box.iv)) }, key, unb64(box.data))
+      .then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+  function importDek(rawB64) {
+    return subtle.importKey("raw", unb64(rawB64), "AES-GCM", false, ["encrypt", "decrypt"]);
+  }
+  function makeRecoveryKey() {
+    var bytes = rand(16), hex = "";
+    bytes.forEach(function (x) { hex += x.toString(16).padStart(2, "0"); });
+    return hex.toUpperCase().replace(/(.{4})/g, "$1-").replace(/-$/, "");
+  }
+  function normalizeRecovery(k) { return String(k || "").replace(/[^0-9a-fA-F]/g, "").toUpperCase(); }
+
+  /* Create a fresh encrypted vault around payloadObj. Returns {vault, dekRaw, recoveryKey}. */
+  function createVault(password, payloadObj) {
+    var dekRaw = b64(rand(32).buffer), recoveryKey = makeRecoveryKey();
+    var saltPw = rand(16), saltRec = rand(16);
+    return Promise.all([deriveKey(password, saltPw), deriveKey(normalizeRecovery(recoveryKey), saltRec), importDek(dekRaw)])
+      .then(function (keys) {
+        return Promise.all([aesEncrypt(keys[0], dekRaw), aesEncrypt(keys[1], dekRaw),
+          aesEncrypt(keys[2], JSON.stringify(payloadObj))]).then(function (boxes) {
+          return {
+            dekRaw: dekRaw, recoveryKey: recoveryKey,
+            vault: { app: "dhakira", version: 2, encrypted: true, kdf: "PBKDF2-SHA256", iterations: ITER,
+              saltPw: b64(saltPw.buffer), saltRec: b64(saltRec.buffer),
+              wrapPw: boxes[0], wrapRec: boxes[1], payload: boxes[2] }
+          };
+        });
+      });
+  }
+  /* Re-encrypt payload with existing DEK, keeping wraps. */
+  function sealVault(vault, dekRaw, payloadObj) {
+    return importDek(dekRaw).then(function (dek) { return aesEncrypt(dek, JSON.stringify(payloadObj)); })
+      .then(function (box) {
+        var v = JSON.parse(JSON.stringify(vault)); v.payload = box; return v;
+      });
+  }
+  /* Unlock with password OR recovery key. Rejects on wrong secret (AES-GCM auth). */
+  function unlockVault(vault, secret, isRecovery) {
+    var salt = unb64(isRecovery ? vault.saltRec : vault.saltPw);
+    var wrap = isRecovery ? vault.wrapRec : vault.wrapPw;
+    var sec = isRecovery ? normalizeRecovery(secret) : secret;
+    return deriveKey(sec, new Uint8Array(salt), vault.iterations)
+      .then(function (k) { return aesDecrypt(k, wrap); })
+      .then(function (dekRaw) {
+        return importDek(dekRaw).then(function (dek) { return aesDecrypt(dek, vault.payload); })
+          .then(function (plain) { return { dekRaw: dekRaw, payload: JSON.parse(plain) }; });
+      });
+  }
+
+  global.DhakiraV2 = { splitLongText: splitLongText, autoTags: autoTags, inferTitle: inferTitle,
+    dueMemories: dueMemories, daysBetween: daysBetween, createVault: createVault,
+    sealVault: sealVault, unlockVault: unlockVault, makeRecoveryKey: makeRecoveryKey,
+    normalizeRecovery: normalizeRecovery,
+    sanitizeUrl: sanitizeUrl, normalizeMemory: normalizeMemory,
+    sanitizeAttachment: sanitizeAttachment, canSaveMediaReview: canSaveMediaReview };
+  if (typeof module !== "undefined" && module.exports) module.exports = global.DhakiraV2;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var Core = window.DhakiraCore, V2 = window.DhakiraV2;
+  var KEY = "dhakira.vault.v2", KEY1 = "dhakira.memories.v1";
+  var TYPE_LABEL = { note: "ملاحظة", text: "نص محفوظ", link: "رابط", decision: "قرار", idea: "فكرة", lesson: "درس", image: "صورة", audio: "صوت" };
+  var memories = [], meta = { lastBackup: null }, vault = null, dekRaw = null, locked = false, activeTag = "";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function uid() { return "m-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function today() { var t = new Date();
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+  function fmtDate(d) { if (!d) return "دون تاريخ"; var p = String(d).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : d; }
+  var toastTimer;
+  function toast(msg) { var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3800); }
+
+  /* ---------- storage ---------- */
+  function payload() { return { memories: memories, meta: meta }; }
+  function persist() {
+    if (locked) return Promise.resolve(false);
+    if (vault && vault.encrypted && dekRaw) {
+      return V2.sealVault(vault, dekRaw, payload()).then(function (v) {
+        vault = v; localStorage.setItem(KEY, JSON.stringify(v)); return true;
+      }).catch(function () { toast("تعذّر الحفظ المشفر."); return false; });
+    }
+    try { localStorage.setItem(KEY, JSON.stringify({ app: "dhakira", version: 2, encrypted: false,
+      memories: memories, meta: meta })); return Promise.resolve(true); }
+    catch (e) { toast("مساحة المتصفح ممتلئة. صدّر نسخة واحذف بعض الذكريات."); return Promise.resolve(false); }
+  }
+  function loadInitial() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { vault = JSON.parse(raw);
+        if (vault.encrypted) { locked = true; showLock(); renderAll(); return; }
+        memories = (vault.memories || []).map(V2.normalizeMemory).filter(Boolean); meta = vault.meta || meta; renderAll(); return; }
+      var old = localStorage.getItem(KEY1); /* migrate v1 */
+      if (old) { var arr = JSON.parse(old); if (Array.isArray(arr) && arr.length) {
+        memories = arr; persist(); toast("نُقلت ذكرياتك من الإصدار الأول إلى ذاكرة 2."); } }
+    } catch (e) { /* start clean, never crash */ }
+    renderAll();
+  }
+
+  /* ---------- lock ---------- */
+  function showLock() { $("lock-overlay").classList.add("show"); $("lock-pw").focus(); }
+  function hideLock() { $("lock-overlay").classList.remove("show"); }
+  function tryUnlock(secret, isRecovery) {
+    return V2.unlockVault(vault, secret, isRecovery).then(function (r) {
+      dekRaw = r.dekRaw; memories = (r.payload.memories || []).map(V2.normalizeMemory).filter(Boolean); meta = r.payload.meta || meta;
+      locked = false; hideLock(); renderAll(); toast("فُتحت ذاكرتك. أهلاً بعودتك.");
+    }).catch(function () { $("lock-err").textContent = "كلمة المرور أو مفتاح الاسترداد غير صحيح. لم يُفتح شيء."; });
+  }
+  $("lock-open").addEventListener("click", function () { tryUnlock($("lock-pw").value, false); });
+  $("lock-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock($("lock-pw").value, false); });
+  $("lock-recovery-open").addEventListener("click", function () { tryUnlock($("lock-recovery").value, true); });
+
+  function renderLockStatus() {
+    $("lock-status").innerHTML = (vault && vault.encrypted)
+      ? "<b>القفل مفعّل:</b> ذكرياتك مشفرة على هذا الجهاز، ولا تُفتح إلا بكلمة مرورك أو مفتاح الاسترداد."
+      : "<b>القفل غير مفعّل:</b> ذكرياتك محفوظة على هذا الجهاز دون تشفير. فعّل القفل لتحميها ممن يمسك جهازك.";
+  }
+  $("pw-set").addEventListener("click", function () {
+    var pw = $("pw-new").value, cf = $("pw-confirm").value;
+    if (pw.length < 10) { $("pw-msg").textContent = "كلمة المرور قصيرة: 10 أحرف فأكثر، وعبارة طويلة من أربع كلمات أفضل."; return; }
+    if (pw !== cf) { $("pw-msg").textContent = "كلمتا المرور غير متطابقتين."; return; }
+    V2.createVault(pw, payload()).then(function (r) {
+      vault = r.vault; dekRaw = r.dekRaw;
+      localStorage.setItem(KEY, JSON.stringify(vault));
+      $("recovery-key").textContent = r.recoveryKey;
+      $("recovery-box").hidden = false;
+      $("pw-new").value = ""; $("pw-confirm").value = "";
+      $("pw-msg").textContent = "تم التشفير. اكتب مفتاح الاسترداد الآن.";
+      renderLockStatus();
+    }).catch(function () { $("pw-msg").textContent = "تعذّر التشفير في هذا المتصفح."; });
+  });
+  $("recovery-copy").addEventListener("click", function () {
+    if (navigator.clipboard) navigator.clipboard.writeText($("recovery-key").textContent);
+    toast("نُسخ المفتاح. احفظه بعيداً عن هذا الجهاز.");
+  });
+  $("recovery-done").addEventListener("click", function () { $("recovery-box").hidden = true; $("recovery-key").textContent = ""; });
+  $("lock-now").addEventListener("click", function () {
+    if (!(vault && vault.encrypted)) { toast("فعّل القفل أولاً."); return; }
+    persist().then(function () { memories = []; dekRaw = null; locked = true; renderAll(); showLock(); });
+  });
+  $("pw-remove").addEventListener("click", function () {
+    if (!(vault && vault.encrypted)) { toast("القفل غير مفعّل أصلاً."); return; }
+    confirmAction("إزالة القفل؟", "ستعود ذكرياتك محفوظة دون تشفير على هذا الجهاز.", function () {
+      vault = null; dekRaw = null; persist().then(function () { renderLockStatus(); toast("أُزيل القفل."); });
+    });
+  });
+
+  /* ---------- stats / today / backup reminder ---------- */
+  function renderStats() {
+    var ym = today().slice(0, 7), tags = {};
+    memories.forEach(function (m) { (m.tags || []).forEach(function (t) { tags[t] = true; }); });
+    $("st-total").textContent = memories.length;
+    $("st-month").textContent = memories.filter(function (m) { return String(m.date || "").indexOf(ym) === 0; }).length;
+    $("st-tags").textContent = Object.keys(tags).length;
+    $("st-lib").textContent = Core.LIBRARY.length;
+    $("st-note").textContent = locked ? "ذاكرتك مقفلة ومشفرة. افتحها بكلمة مرورك."
+      : memories.length ? "كل ذكرى هنا ملكك وحدك، على هذا الجهاز، بمصدرها وتاريخها."
+      : "ذاكرتك فارغة بعد. كل ذكرى تحفظها اليوم هي جواب موثّق غداً.";
+  }
+  function renderToday() {
+    var banner = $("backup-banner"), due = V2.dueMemories(memories, today());
+    var stale = memories.length > 0 && (!meta.lastBackup || V2.daysBetween(meta.lastBackup, today()) >= 7);
+    banner.hidden = !stale;
+    if (stale) banner.innerHTML = "<b>نسختك الاحتياطية تناديك:</b> " +
+      (meta.lastBackup ? "آخر تصدير كان " + fmtDate(meta.lastBackup) + "." : "لم تصدّر نسخة بعد.") +
+      " صدّر نسخة الآن واحفظها في مكانين — ذاكرتك تستحق.";
+    $("today-list").innerHTML = due.length
+      ? '<div class="mem-grid">' + due.map(function (d) {
+          return '<div><span class="today-label">' + esc(d.label) + " — " + fmtDate(d.memory.date) + "</span>" +
+            memCard(d.memory, false) + "</div>"; }).join("") + "</div>"
+      : '<p class="today-empty">لا ذكرى تستحق أن تعود اليوم. حين تكبر ذاكرتك، ستعيد إليك ما حفظته قبل أسبوع وشهر وسنة دون أن تسأل.</p>';
+  }
+
+  /* ---------- ask ---------- */
+  var SUGGESTIONS = ["أين كتبت عن حساس الخزان؟", "ماذا قررت بخصوص المضخة؟", "كيف أحمي ملفاتي بنسخة احتياطية؟", "ما علامات رسالة الاحتيال؟"];
+  SUGGESTIONS.forEach(function (q) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
+    b.addEventListener("click", function () { $("ask-input").value = q; ask(q); });
+    $("ask-chips").appendChild(b);
+  });
+  function ask(query) {
+    var box = $("answer");
+    if (locked) { box.innerHTML = '<p class="answer-none">ذاكرتك مقفلة. افتحها أولاً.</p>'; return; }
+    var res = Core.search(query, memories, Core.LIBRARY, 5);
+    if (!res.found) {
+      box.innerHTML = '<p class="answer-none"><b>لا أجد في ذاكرتك ولا في مكتبتي مصدراً يجيب عن هذا.</b><br>' +
+        "لن أخترع جواباً. احفظ ما تعرفه عن هذا الموضوع ذكرىً، وسأجيبك به غداً بمصدره.</p>";
+      return;
+    }
+    box.innerHTML = '<p class="answer-lead">هذا ما وجدته في ' +
+      (res.personalCount ? "ذاكرتك أولاً" : "المكتبة المدمجة") + "، بمقاطع حقيقية ومصادر مرقّمة:</p>" +
+      res.results.map(function (r, i) {
+        var m = r.item;
+        return '<article class="source"><div class="source-head"><span class="source-num">[' + (i + 1) + "]</span> " +
+          "<b>" + esc(m.title) + '</b> <span class="source-origin">' +
+          (r.origin === "personal" ? "من ذاكرتك" : "من المكتبة") + "</span></div>" +
+          '<blockquote>' + esc(r.excerpt || m.body) + "</blockquote>" +
+          (m.attachment && m.attachment.thumb ? '<img class="answer-thumb" alt="الصورة المحفوظة مع هذه الذكرى" src="' + esc(m.attachment.thumb) + '" />' : "") +
+          '<p class="source-meta">المصدر: ' + esc(m.source || "—") + " • التاريخ: " + fmtDate(m.date) + "</p></article>";
+      }).join("");
+  }
+  $("ask-form").addEventListener("submit", function (e) { e.preventDefault(); ask($("ask-input").value); });
+
+  /* ---------- add / edit ---------- */
+  var form = $("mem-form");
+  function clearForm() { form.reset(); $("f-id").value = ""; $("f-date").value = today(); $("form-msg").textContent = ""; }
+  $("clear-btn").addEventListener("click", clearForm);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    var title = $("f-title").value.trim(), body = $("f-body").value.trim();
+    if (!title || !body) { $("form-msg").textContent = "العنوان والنص مطلوبان."; return; }
+    var m = { id: $("f-id").value || uid(), title: title, type: $("f-type").value,
+      date: $("f-date").value || today(), source: $("f-source").value.trim() || "ذاكرتي",
+      url: V2.sanitizeUrl($("f-url").value),
+      tags: $("f-tags").value.split(/[,،]/).map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 12),
+      body: body, pinned: false };
+    var idx = memories.findIndex(function (x) { return x.id === m.id; });
+    if (idx >= 0) { m.pinned = memories[idx].pinned; m.attachment = memories[idx].attachment || null; m.origin = memories[idx].origin || "text"; m.reviewed = !!memories[idx].reviewed; memories[idx] = m; } else memories.unshift(m);
+    persist().then(function () { renderAll(); clearForm(); toast("حُفظت في ذاكرتك بمصدرها وتاريخها."); });
+  });
+
+  /* ---------- capture ---------- */
+  function captureText(text, title, source) {
+    var chunks = V2.splitLongText(text, 900);
+    if (!chunks.length) return 0;
+    var baseTitle = title || V2.inferTitle(text), tags = V2.autoTags(text, 6);
+    chunks.forEach(function (c, i) {
+      memories.unshift({ id: uid() + "-" + i, type: "text", date: today(),
+        title: chunks.length > 1 ? baseTitle + " (" + (i + 1) + "/" + chunks.length + ")" : baseTitle,
+        source: source || "نص ملتقط", url: "", tags: tags, body: c, pinned: false });
+    });
+    return chunks.length;
+  }
+  $("cap-save").addEventListener("click", function () {
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    var n = captureText($("cap-text").value, $("cap-title").value.trim(), $("cap-source").value.trim());
+    if (!n) { $("cap-msg").textContent = "الصق نصاً أولاً."; return; }
+    persist().then(function () { renderAll(); $("cap-text").value = ""; $("cap-title").value = "";
+      $("cap-msg").textContent = "حُفظ في " + n + " ذكرى مؤرخة وموسومة تلقائياً. اسأل عنه الآن."; });
+  });
+  $("cap-file-btn").addEventListener("click", function () { $("cap-file").click(); });
+  $("cap-file").addEventListener("change", function () {
+    var f = $("cap-file").files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var n = captureText(String(reader.result || ""), f.name.replace(/\.(txt|md)$/i, ""), "ملف: " + f.name);
+      persist().then(function () { renderAll(); $("cap-msg").textContent = "استُورد الملف في " + n + " ذكرى."; });
+    };
+    reader.readAsText(f); $("cap-file").value = "";
+  });
+
+  /* ---------- list ---------- */
+  function memCard(m, isLibrary) {
+    var tags = (m.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+    var actions = isLibrary ? "" :
+      '<div class="mem-actions">' +
+      '<button type="button" data-pin="' + m.id + '">' + (m.pinned ? "إلغاء التثبيت" : "تثبيت") + "</button>" +
+      '<button type="button" data-edit="' + m.id + '">تعديل</button>' +
+      '<button type="button" data-del="' + m.id + '">حذف</button></div>';
+    return '<article class="mem-card' + (m.pinned ? " pinned" : "") + '">' +
+      '<div class="mem-meta"><span class="mem-type">' + esc(TYPE_LABEL[m.type] || m.type) + "</span><span>" + fmtDate(m.date) + "</span></div>" +
+      (m.attachment && m.attachment.thumb ? '<img class="mem-thumb" alt="صورة مصغرة محفوظة مع الذكرى" src="' + esc(m.attachment.thumb) + '" />' : "") +
+      "<h3>" + esc(m.title) + "</h3><p>" + esc(m.body) + "</p>" +
+      '<p class="mem-source">المصدر: ' + esc(m.source || "—") +
+      (m.url ? ' • <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">الرابط</a>' : "") + "</p>" +
+      (tags ? '<div class="tags">' + tags + "</div>" : "") + actions + "</article>";
+  }
+  function renderMemories() {
+    var q = $("filter-input").value.trim(), type = $("filter-type").value;
+    var list = memories.filter(function (m) {
+      if (type && m.type !== type) return false;
+      if (activeTag && (m.tags || []).indexOf(activeTag) < 0) return false;
+      if (q && (m.title + " " + m.body + " " + (m.tags || []).join(" ")).indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return (b.pinned - a.pinned) || String(b.date).localeCompare(String(a.date)); });
+    $("mem-count").textContent = memories.length ? "(" + memories.length + ")" : "";
+    $("mem-list").innerHTML = list.length
+      ? '<div class="mem-grid">' + list.map(function (m) { return memCard(m, false); }).join("") + "</div>"
+      : '<p class="today-empty">' + (locked ? "ذاكرتك مقفلة ومشفرة." : "لا ذكريات مطابقة بعد.") + "</p>";
+    var counts = {};
+    memories.forEach(function (m) { (m.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    $("tagbar").innerHTML = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 18)
+      .map(function (t) { return '<button type="button" class="chip' + (t === activeTag ? " active" : "") +
+        '" data-tag="' + esc(t) + '">' + esc(t) + " (" + counts[t] + ")</button>"; }).join("");
+  }
+  $("filter-input").addEventListener("input", renderMemories);
+  $("filter-type").addEventListener("change", renderMemories);
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-pin],[data-edit],[data-del],[data-tag]"); if (!t) return;
+    if (t.hasAttribute("data-tag")) { var tag = t.getAttribute("data-tag");
+      activeTag = activeTag === tag ? "" : tag; renderMemories(); return; }
+    if (t.hasAttribute("data-pin")) { var m = memories.find(function (x) { return x.id === t.getAttribute("data-pin"); });
+      if (m) { m.pinned = !m.pinned; persist().then(renderAll); } return; }
+    if (t.hasAttribute("data-edit")) { var em = memories.find(function (x) { return x.id === t.getAttribute("data-edit"); });
+      if (!em) return;
+      $("f-id").value = em.id; $("f-title").value = em.title; $("f-type").value = em.type;
+      $("f-date").value = em.date; $("f-source").value = em.source || ""; $("f-url").value = em.url || "";
+      $("f-tags").value = (em.tags || []).join("، "); $("f-body").value = em.body;
+      document.getElementById("add").scrollIntoView({ behavior: "smooth" }); return; }
+    if (t.hasAttribute("data-del")) { var id = t.getAttribute("data-del");
+      confirmAction("حذف هذه الذكرى؟", "ستُحذف نهائياً من هذا الجهاز.", function () {
+        memories = memories.filter(function (x) { return x.id !== id; });
+        persist().then(function () { renderAll(); toast("حُذفت."); }); }); }
+  });
+
+  /* ---------- modal ---------- */
+  var pendingAction = null;
+  function confirmAction(title, text, action) {
+    $("modal-title").textContent = title; $("modal-text").textContent = text;
+    pendingAction = action; $("modal-back").classList.add("show");
+  }
+  $("modal-yes").addEventListener("click", function () {
+    $("modal-back").classList.remove("show"); if (pendingAction) pendingAction(); pendingAction = null; });
+  $("modal-no").addEventListener("click", function () { $("modal-back").classList.remove("show"); pendingAction = null; });
+
+  /* ---------- data ---------- */
+  function download(name, text, mime) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: mime || "application/json" }));
+    a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function markBackup() { meta.lastBackup = today(); return persist().then(renderToday); }
+  $("export-json").addEventListener("click", function () {
+    download("dhakira-backup-" + today() + ".json",
+      JSON.stringify({ app: "dhakira", version: 2, exported: today(), memories: memories, meta: meta }, null, 2));
+    markBackup(); toast("صُدّرت نسخة مفتوحة. احفظها في مكانين.");
+  });
+  $("export-encrypted").addEventListener("click", function () {
+    if (!(vault && vault.encrypted)) { toast("فعّل القفل أولاً لتصدّر نسخة مشفرة."); return; }
+    persist().then(function () {
+      download("dhakira-encrypted-" + today() + ".json", JSON.stringify(vault, null, 2));
+      markBackup(); toast("صُدّرت نسخة مشفرة لا تُفتح إلا بكلمة مرورك أو مفتاح الاسترداد.");
+    });
+  });
+  $("export-txt").addEventListener("click", function () {
+    var lines = ["ذاكرة — نسخة مقروءة", "التاريخ: " + today(), ""];
+    memories.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
+      .forEach(function (m, i) { lines.push((i + 1) + ". " + m.title + " (" + fmtDate(m.date) + ")",
+        "المصدر: " + (m.source || "—"), m.body, ""); });
+    lines.push("صنعه المهندس محمد الحاتم");
+    download("dhakira-" + today() + ".txt", lines.join("\n"), "text/plain;charset=utf-8");
+    markBackup();
+  });
+  $("import-btn").addEventListener("click", function () { $("import-file").click(); });
+  $("import-file").addEventListener("change", function () {
+    var f = $("import-file").files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result || ""));
+        if (data.encrypted) {
+          var pw = $("import-pw").value;
+          if (!pw) { toast("هذه نسخة مشفرة: اكتب كلمة مرورها في حقل الاستيراد ثم أعد المحاولة."); return; }
+          V2.unlockVault(data, pw, false).catch(function () { return V2.unlockVault(data, pw, true); })
+            .then(function (r) { mergeIn(r.payload.memories || []); })
+            .catch(function () { toast("كلمة المرور غير صحيحة لهذه النسخة."); });
+          return;
+        }
+        mergeIn(data.memories || (Array.isArray(data) ? data : []));
+      } catch (e) { toast("ملف غير صالح."); }
+    };
+    reader.readAsText(f); $("import-file").value = "";
+  });
+  function mergeIn(incoming) {
+    var existing = {}, added = 0;
+    memories.forEach(function (m) { existing[m.id] = true; });
+    incoming.forEach(function (raw) { var m = V2.normalizeMemory(raw);
+      if (m && !existing[m.id]) { memories.push(m); existing[m.id] = true; added++; } });
+    persist().then(function () { renderAll(); toast("استُوردت " + added + " ذكرى جديدة."); });
+  }
+  $("load-samples").addEventListener("click", function () {
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    mergeIn(Core.SAMPLES.map(function (s) { return JSON.parse(JSON.stringify(s)); }));
+  });
+  $("delete-all").addEventListener("click", function () {
+    confirmAction("حذف كل ذكرياتي؟", "سيُحذف كل شيء من هذا الجهاز نهائياً، بما فيه القفل. صدّر نسخة أولاً إن أردت الاحتفاظ بها.", function () {
+      memories = []; meta = { lastBackup: null }; vault = null; dekRaw = null; locked = false;
+      localStorage.removeItem(KEY); localStorage.removeItem(KEY1); hideLock(); renderAll(); toast("حُذف كل شيء. ذاكرتك فارغة وبيدك.");
+    });
+  });
+
+
+  /* ---------- Arabic image OCR + audio transcription (optional engines) ----------
+     Engines download only after an explicit click. The image/audio itself is
+     processed on-device (Tesseract.js worker / Whisper via Transformers.js)
+     and is never uploaded by this app. Nothing is saved before human review. */
+  var mediaDraft = null, ocrWorker = null, asrPipeline = null;
+  var recorder = null, recordChunks = [], recordStream = null, audioBlob = null, audioName = "", audioUrl = "";
+  function setProgress(v) { var p = $("media-progress"); p.hidden = v == null; if (v != null) p.value = Math.max(0, Math.min(100, v)); }
+  function fileDate(f) { var d = f && f.lastModified ? new Date(f.lastModified) : new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function openReview(draft, status) {
+    mediaDraft = draft;
+    $("media-review").hidden = false;
+    $("review-status").textContent = status;
+    $("review-title").value = draft.title || "";
+    $("review-source").value = draft.source || "";
+    $("review-date").value = draft.date || today();
+    $("review-tags").value = (draft.tags || []).join("، ");
+    $("review-text").value = draft.text || "";
+    $("review-confirm").checked = false;
+    $("review-msg").textContent = "";
+    var img = $("review-img"), aud = $("review-audio");
+    if (draft.kind === "image" && draft.attachment && draft.attachment.thumb) { img.src = draft.attachment.thumb; img.hidden = false; }
+    else { img.removeAttribute("src"); img.hidden = true; }
+    if (draft.kind === "audio" && audioUrl) { aud.src = audioUrl; aud.hidden = false; }
+    else { aud.removeAttribute("src"); aud.hidden = true; }
+    updateReviewGate();
+    $("media-review").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function updateReviewGate() {
+    $("review-save").disabled = !V2.canSaveMediaReview({
+      title: $("review-title").value, text: $("review-text").value, reviewed: $("review-confirm").checked });
+  }
+  ["review-title", "review-text"].forEach(function (id) { $(id).addEventListener("input", updateReviewGate); });
+  $("review-confirm").addEventListener("change", updateReviewGate);
+  $("review-cancel").addEventListener("click", function () {
+    mediaDraft = null; $("media-review").hidden = true; $("review-text").value = ""; $("review-confirm").checked = false;
+    toast("أُلغي دون حفظ أي شيء.");
+  });
+  $("review-save").addEventListener("click", function () {
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    if (!mediaDraft || !V2.canSaveMediaReview({ title: $("review-title").value,
+        text: $("review-text").value, reviewed: $("review-confirm").checked })) {
+      $("review-msg").textContent = "لا حفظ قبل مراجعة النص وتأكيدها."; return;
+    }
+    var m = V2.normalizeMemory({ id: uid(), title: $("review-title").value.trim(),
+      body: $("review-text").value.trim(), type: mediaDraft.kind,
+      date: $("review-date").value || today(), source: $("review-source").value.trim() || "ذاكرتي",
+      tags: $("review-tags").value.split(/[,،]/).map(function (t) { return t.trim(); }).filter(Boolean),
+      origin: mediaDraft.kind, reviewed: true, attachment: mediaDraft.attachment || null });
+    if (!m) { $("review-msg").textContent = "تعذر الحفظ: تحقق من العنوان والنص والصورة المصغرة."; return; }
+    memories.unshift(m);
+    persist().then(function (okSave) {
+      if (!okSave) { memories = memories.filter(function (x) { return x.id !== m.id; }); return; }
+      mediaDraft = null; $("media-review").hidden = true; renderAll();
+      toast("حُفظت بعد مراجعتك، بمصدرها وتاريخها. اسأل عنها الآن.");
+    });
+  });
+
+  /* --- image: decode, thumbnail, preprocess, OCR --- */
+  var pendingImage = null; /* {bitmap, thumb, name, date} */
+  $("img-pick").addEventListener("click", function () { $("img-file").click(); });
+  $("img-file").addEventListener("change", function () {
+    var f = $("img-file").files[0]; $("img-file").value = ""; if (!f) return;
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) {
+      $("img-msg").textContent = "اختر صورة PNG أو JPEG أو WebP حتى 15 ميغابايت."; return;
+    }
+    $("img-msg").textContent = "جارٍ تجهيز الصورة على جهازك…";
+    var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      try {
+        var scale = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(im.naturalHeight * scale));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        var thumb = c.toDataURL("image/jpeg", 0.72);
+        while (thumb.length > 420000 && c.width > 160) {
+          var c2 = document.createElement("canvas");
+          c2.width = Math.round(c.width * 0.75); c2.height = Math.round(c.height * 0.75);
+          c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); c = c2;
+          thumb = c.toDataURL("image/jpeg", 0.68);
+        }
+        pendingImage = { image: im, thumb: thumb, name: f.name, date: fileDate(f) };
+        $("img-ocr").disabled = false;
+        $("img-msg").textContent = "الصورة جاهزة على جهازك. اضغط زر القراءة لتنزيل محرك القراءة أول مرة وقراءة النص العربي.";
+        openReview({ kind: "image", title: "", text: "", source: "لقطة شاشة: " + f.name,
+          date: pendingImage.date, tags: ["صورة"],
+          attachment: { kind: "image", thumb: thumb, name: f.name, mime: f.type } },
+          "هذه معاينة الصورة. اضغط «اقرأ النص العربي من الصورة» أو اكتب النص بنفسك، ثم راجع وأكد قبل الحفظ.");
+      } catch (e) { $("img-msg").textContent = "تعذرت قراءة ملف الصورة."; }
+      URL.revokeObjectURL(url);
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); $("img-msg").textContent = "ملف صورة غير صالح."; };
+    im.src = url;
+  });
+  function loadScript(src) { return new Promise(function (resolve, reject) {
+    var sc = document.createElement("script"); sc.src = src; sc.onload = resolve; sc.onerror = reject;
+    document.head.appendChild(sc); }); }
+  function preprocessForOcr(im) {
+    var targetW = Math.min(2160, Math.max(im.naturalWidth, Math.min(2160, im.naturalWidth * 2)));
+    var scale = targetW / im.naturalWidth;
+    var c = document.createElement("canvas");
+    c.width = Math.round(im.naturalWidth * scale); c.height = Math.round(im.naturalHeight * scale);
+    var ctx = c.getContext("2d"); ctx.drawImage(im, 0, 0, c.width, c.height);
+    var data = ctx.getImageData(0, 0, c.width, c.height), px = data.data, min = 255, max = 0, i, g;
+    for (i = 0; i < px.length; i += 4) { g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      px[i] = px[i + 1] = px[i + 2] = g; if (g < min) min = g; if (g > max) max = g; }
+    var range = Math.max(1, max - min);
+    for (i = 0; i < px.length; i += 4) { g = Math.max(0, Math.min(255, (px[i] - min) * 255 / range));
+      px[i] = px[i + 1] = px[i + 2] = g; }
+    ctx.putImageData(data, 0, 0);
+    return c;
+  }
+  $("img-ocr").addEventListener("click", function () {
+    if (!pendingImage || locked) return;
+    $("img-ocr").disabled = true; setProgress(2);
+    $("img-msg").textContent = "جارٍ تنزيل محرك قراءة العربية أول مرة ثم قراءة الصورة على جهازك…";
+    var ready = window.Tesseract ? Promise.resolve()
+      : loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.0.0/dist/tesseract.min.js");
+    ready.then(function () {
+      if (ocrWorker) return ocrWorker;
+      return window.Tesseract.createWorker("ara", 1, { logger: function (m) {
+        if (m && typeof m.progress === "number") setProgress(5 + m.progress * 45); } })
+        .then(function (w) { ocrWorker = w; return w.setParameters({ tessedit_pageseg_mode: "6" }).then(function () { return w; }); });
+    }).then(function (w) {
+      setProgress(55);
+      return w.recognize(preprocessForOcr(pendingImage.image));
+    }).then(function (result) {
+      setProgress(null); $("img-ocr").disabled = false;
+      var text = String((result.data && result.data.text) || "").trim();
+      var conf = result.data && typeof result.data.confidence === "number" ? Math.round(result.data.confidence) : null;
+      openReview({ kind: "image", title: V2.inferTitle(text), text: text,
+        source: "لقطة شاشة: " + pendingImage.name, date: pendingImage.date,
+        tags: ["صورة"].concat(V2.autoTags(text, 5)),
+        attachment: { kind: "image", thumb: pendingImage.thumb, name: pendingImage.name, mime: "image/jpeg" } },
+        text ? ("قُرئ النص على جهازك" + (conf != null ? " بثقة تقريبية " + conf + "٪" : "") +
+          ". راجع كل كلمة ورقم وصحح ما أخطأ فيه المحرك، ثم أكد المراجعة قبل الحفظ.")
+          : "لم يجد المحرك نصاً واضحاً. اكتب النص بنفسك هنا أو جرّب صورة أوضح، ثم راجع وأكد قبل الحفظ.");
+      $("img-msg").textContent = "انتهت القراءة. النص أمامك للمراجعة الإلزامية، ولم يُحفظ شيء بعد.";
+    }).catch(function () {
+      setProgress(null); $("img-ocr").disabled = false;
+      $("img-msg").textContent = "تعذر تنزيل محرك القراءة أو تشغيله. تحقق من الاتصال أول مرة، أو اكتب النص بنفسك في لوحة المراجعة.";
+    });
+  });
+
+  /* --- audio: record or upload, decode to 16kHz mono, transcribe --- */
+  function setAudio(blob, name) {
+    audioBlob = blob; audioName = name;
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = URL.createObjectURL(blob);
+    $("audio-transcribe").disabled = false;
+    openReview({ kind: "audio", title: "", text: "", source: "تسجيل صوتي: " + name,
+      date: today(), tags: ["صوت"], attachment: { kind: "audio", name: name, mime: blob.type || "" } },
+      "الصوت جاهز على جهازك. اضغط «فرّغ الصوت نصاً عربياً» أو اكتب النص بنفسك، ثم راجع وأكد قبل الحفظ.");
+  }
+  $("audio-pick").addEventListener("click", function () { $("audio-file").click(); });
+  $("audio-file").addEventListener("change", function () {
+    var f = $("audio-file").files[0]; $("audio-file").value = ""; if (!f) return;
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    if (f.size > 50 * 1024 * 1024) { $("audio-msg").textContent = "الملف أكبر من 50 ميغابايت."; return; }
+    setAudio(f, f.name);
+    $("audio-msg").textContent = "الملف الصوتي جاهز على جهازك ولم يُرفع إلى أي مكان.";
+  });
+  $("audio-record").addEventListener("click", function () {
+    if (locked) { toast("ذاكرتك مقفلة."); return; }
+    if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      $("audio-msg").textContent = "هذا المتصفح لا يدعم التسجيل. ارفع ملفاً صوتياً بدلاً من ذلك."; return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      recordStream = stream; recordChunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) recordChunks.push(e.data); };
+      recorder.onstop = function () {
+        recordStream.getTracks().forEach(function (t) { t.stop(); });
+        $("audio-record").textContent = "ابدأ التسجيل";
+        setAudio(new Blob(recordChunks, { type: recorder.mimeType || "audio/webm" }), "تسجيل " + today());
+        $("audio-msg").textContent = "انتهى التسجيل وبقي على جهازك. فرّغه ثم راجع النص قبل الحفظ.";
+      };
+      recorder.start();
+      $("audio-record").textContent = "أوقف التسجيل";
+      $("audio-msg").textContent = "جارٍ التسجيل الآن بإذنك… اضغط الزر نفسه للإيقاف.";
+    }).catch(function () { $("audio-msg").textContent = "لم يُمنح إذن الميكروفون، فلم يُسجّل شيء."; });
+  });
+  function decodeAudio16k(blob) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error("no-audio-context"));
+    var ctx = new AC({ sampleRate: 16000 });
+    return blob.arrayBuffer().then(function (buf) { return ctx.decodeAudioData(buf); })
+      .then(function (decoded) {
+        if (decoded.duration > 600) throw new Error("too-long");
+        var ch = decoded.numberOfChannels, len = decoded.length, mono = new Float32Array(len), c, i, data;
+        for (c = 0; c < ch; c++) { data = decoded.getChannelData(c);
+          for (i = 0; i < len; i++) mono[i] += data[i] / ch; }
+        if (decoded.sampleRate === 16000) return mono;
+        var ratio = decoded.sampleRate / 16000, outLen = Math.floor(len / ratio), out = new Float32Array(outLen);
+        for (i = 0; i < outLen; i++) { var pos = i * ratio, lo = Math.floor(pos), hi = Math.min(len - 1, lo + 1);
+          out[i] = mono[lo] + (mono[hi] - mono[lo]) * (pos - lo); }
+        return out;
+      }).then(function (pcm) { if (ctx.close) ctx.close(); return pcm; },
+        function (e) { if (ctx.close) ctx.close(); throw e; });
+  }
+  $("audio-transcribe").addEventListener("click", function () {
+    if (!audioBlob || locked) return;
+    $("audio-transcribe").disabled = true; setProgress(2);
+    $("audio-msg").textContent = "جارٍ تنزيل محرك تفريغ العربية أول مرة، وهو الأثقل، ثم التفريغ على جهازك. قد يستغرق وقتاً على الأجهزة الضعيفة…";
+    decodeAudio16k(audioBlob).then(function (pcm) {
+      var load = asrPipeline ? Promise.resolve(asrPipeline)
+        : import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1").then(function (mod) {
+            return mod.pipeline("automatic-speech-recognition", "Xenova/whisper-tiny", {
+              dtype: "q8",
+              progress_callback: function (p) {
+                if (p && typeof p.progress === "number") setProgress(5 + p.progress * 0.55); }
+            });
+          }).then(function (pipe) { asrPipeline = pipe; return pipe; });
+      return load.then(function (pipe) {
+        setProgress(65);
+        return pipe(pcm, { language: "arabic", task: "transcribe",
+          chunk_length_s: 30, stride_length_s: 5 });
+      });
+    }).then(function (out) {
+      setProgress(null); $("audio-transcribe").disabled = false;
+      var text = String((out && out.text) || "").trim();
+      openReview({ kind: "audio", title: V2.inferTitle(text), text: text,
+        source: "تسجيل صوتي: " + audioName, date: today(),
+        tags: ["صوت"].concat(V2.autoTags(text, 5)),
+        attachment: { kind: "audio", name: audioName, mime: audioBlob.type || "" } },
+        text ? "فُرّغ الصوت على جهازك. راجع كل كلمة ورقم وصحح ما أخطأ فيه المحرك، ثم أكد المراجعة قبل الحفظ."
+             : "لم يجد المحرك كلاماً واضحاً. اكتب النص بنفسك هنا أو جرّب تسجيلاً أوضح، ثم راجع وأكد قبل الحفظ.");
+      $("audio-msg").textContent = "انتهى التفريغ. النص أمامك للمراجعة الإلزامية، ولم يُحفظ شيء بعد.";
+    }).catch(function (e) {
+      setProgress(null); $("audio-transcribe").disabled = false;
+      $("audio-msg").textContent = e && e.message === "too-long"
+        ? "الصوت أطول من عشر دقائق. قصّه أو قسّمه ثم حاول مجدداً."
+        : "تعذر تنزيل محرك التفريغ أو تشغيله على هذا الجهاز. تحقق من الاتصال أول مرة، أو اكتب النص بنفسك في لوحة المراجعة.";
+    });
+  });
+
+  function renderAll() {
+    renderStats(); renderToday(); renderMemories(); renderLockStatus();
+    $("lib-list").innerHTML = Core.LIBRARY.map(function (m) { return memCard(m, true); }).join("");
+  }
+  var idleTimer = null;
+  function armAutoLock() {
+    clearTimeout(idleTimer);
+    if (vault && vault.encrypted && !locked) idleTimer = setTimeout(function () {
+      persist().then(function () { memories = []; dekRaw = null; locked = true; renderAll(); showLock();
+        toast("قُفلت ذاكرتك تلقائياً بعد 15 دقيقة من عدم الاستخدام."); });
+    }, 15 * 60 * 1000);
+  }
+  ["click", "keydown", "input"].forEach(function (ev) {
+    document.addEventListener(ev, armAutoLock, { passive: true }); });
+  setInterval(armAutoLock, 60000);
+  $("f-date").value = today();
+  loadInitial();
+})();
+</script>
+</body>
+</html>

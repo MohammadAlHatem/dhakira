@@ -1,0 +1,14 @@
+{
+  "name": "dhakira",
+  "version": "2.1.0",
+  "description": "Arabic-first encrypted second mind with an offline core that answers from your own memories with numbered sources",
+  "private": true,
+  "license": "MIT",
+  "author": "Eng. Mohammad Alhatem",
+  "scripts": {
+    "test": "node test-v2.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
