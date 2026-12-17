@@ -1,0 +1,32 @@
+name: بلاغ خلل — Bug report
+description: أبلغ عن خلل قابل لإعادة الإنتاج
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ماذا حدث؟ What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: خطوات إعادة الإنتاج — Steps to reproduce
+      placeholder: "1. افتح index.html\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: المتصفح والجهاز — Browser and device
+      placeholder: "Chrome على Android / Firefox على Windows"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: الخصوصية — Privacy
+      options:
+        - label: لا يحتوي بلاغي ذكريات شخصية ولا كلمة مرور ولا مفتاح استرداد
+          required: true
